@@ -197,9 +197,15 @@ def main():
         "C3": {"ic95_FE": fe["ic95_auc_pr"], "prevalencia": float(y.mean()),
                "mcnemar_p_vs_R": pruebas[R]["p"]},
     }
-    criterio["C1"]["cumple"] = criterio["C1"]["valor"] >= 0.90
+    criterio["C1"]["cumple"] = criterio["C1"]["valor"] >= criterio["C1"]["meta"]
     criterio["C2"]["cumple"] = criterio["C2"]["caida_FE"] < criterio["C2"]["caida_R"]
-    criterio["C3"]["cumple"] = bool(fe["ic95_auc_pr"][0] > y.mean())
+    criterio["C3"]["supera_prevalencia"] = bool(fe["ic95_auc_pr"][0] > y.mean())
+    criterio["C3"]["mcnemar_favorece_FE"] = all(
+        prueba["p"] < 0.05 and prueba["a_acierta_b_falla"] > prueba["a_falla_b_acierta"]
+        for prueba in pruebas.values()
+    )
+    criterio["C3"]["cumple"] = (criterio["C3"]["supera_prevalencia"]
+                                and criterio["C3"]["mcnemar_favorece_FE"])
     criterio["exito"] = all(criterio[c]["cumple"] for c in ("C1", "C2", "C3"))
 
     # Robustez por mes, errores y subgrupo Assisted-by (descriptivo)

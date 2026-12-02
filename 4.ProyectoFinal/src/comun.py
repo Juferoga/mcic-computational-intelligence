@@ -33,7 +33,9 @@ from sklearn.preprocessing import FunctionTransformer, StandardScaler
 RAIZ = Path(__file__).resolve().parent.parent
 RESULTADOS = RAIZ / "resultados"
 CONFIG = RAIZ / "config"
-DATOS = Path(os.environ.get("DATOS_KERNEL", "~/datos-kernel/commits.parquet")).expanduser()
+TABLA_PUBLICADA = "juan-rodriguez-20261595004-kernel-commits-2019-2026.parquet"
+local = RAIZ / TABLA_PUBLICADA
+DATOS = Path(os.environ.get("DATOS_KERNEL", str(local) if local.is_file() else "~/datos-kernel/commits.parquet")).expanduser()
 
 INICIO = "2019-01-01"
 HUECO_DIAS = 90
@@ -66,7 +68,8 @@ ANIOS_DESLIZANTE = 3
 def cargar():
     df = pd.read_parquet(DATOS)
     df = df[(~df["censurado"])].copy()
-    return df.sort_values("t_commit").reset_index(drop=True)
+    orden = "stable" if DATOS.name == TABLA_PUBLICADA else "quicksort"
+    return df.sort_values("t_commit", kind=orden).reset_index(drop=True)
 
 
 def _ts(x):

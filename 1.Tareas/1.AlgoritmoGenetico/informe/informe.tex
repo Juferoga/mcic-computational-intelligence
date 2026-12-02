@@ -1,0 +1,105 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,url}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+\raggedbottom
+\begin{document}
+\title{Comparación de operadores de un algoritmo genético binario en Rastrigin, Himmelblau y Peaks}
+\author{\IEEEauthorblockN{Juan Felipe Rodríguez Galindo}
+\IEEEauthorblockA{Maestría en Ciencias de la Información y las Comunicaciones\\
+Universidad Distrital Francisco José de Caldas, Bogotá, Colombia\\
+Inteligencia Computacional Aplicada $\cdot$ Código 20261595004}}
+\maketitle
+\begin{abstract}
+¿Cuánto cambia la solución de un algoritmo genético al sustituir uno de sus operadores? Para estudiarlo ejecuté el motor de una aplicación gráfica en Python sobre tres funciones, con diez semillas por configuración. En Rastrigin de diez variables, el torneo obtuvo el menor valor medio final (12,08), aunque la ruleta obtuvo la menor mediana. En Himmelblau, el cruce uniforme redujo aproximadamente a la mitad el valor medio del cruce de un punto. En Peaks, la inversión de segmento produjo los resultados más estables. Las comparaciones corresponden a un presupuesto común de 100 generaciones.
+\end{abstract}
+\begin{IEEEkeywords}
+algoritmos genéticos, codificación binaria, optimización, operadores evolutivos.
+\end{IEEEkeywords}
+
+\section{Fundamentos}
+Un algoritmo genético selecciona padres según su aptitud, recombina sus cromosomas y muta la descendencia \cite{mitchell}. En esta aplicación cada individuo tiene $d$ bloques de $L$ bits, uno por variable. Si el bloque $j$ representa el entero sin signo $u_j$, su valor en el intervalo $[a,b]$ es
+\begin{equation}
+x_j=a+\frac{u_j}{2^L-1}(b-a).
+\end{equation}
+Con 16 bits hay 65\,536 valores posibles por coordenada, incluidos los extremos. En Rastrigin el cero queda entre dos valores de la malla, de modo que el mínimo continuo solo se puede aproximar.
+
+La aptitud interna es $-f$ al minimizar y $f$ al maximizar. La ruleta resta la aptitud mínima a cada aptitud y suma $10^{-12}$ antes de normalizar los pesos. El torneo escoge al mejor de $k$ candidatos muestreados con reemplazo. El ranking lineal asigna probabilidades según el puesto. Con presión $s=1{,}5$, el mejor tiene tres veces la probabilidad del peor.
+
+El cruce de un punto intercambia las colas de dos cromosomas. El de dos puntos intercambia un tramo interior y el uniforme elige el progenitor de cada bit con igual probabilidad. La mutación \emph{bit-flip} decide por separado si cambia cada bit. La mutación de un bit elige una sola posición del hijo cuando se activa. La inversión cambia el orden de un tramo y conserva su número de unos. El elitismo copia el mejor cromosoma a la generación siguiente.
+
+\section{Diseño de la interfaz}
+La aplicación abre una ventana con \texttt{pywebview}. Las pestañas permiten elegir la función, seleccionar operadores, ajustar parámetros y fijar la parada por generaciones, estancamiento o proximidad al óptimo. En la ejecución local, el motor Python envía cada generación por WebSocket. La ventana actualiza las gráficas y permite exportar el historial a CSV.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{detalle.png}
+\caption{Selección de operadores y distribución de la población durante las primeras generaciones de Peaks.}
+\label{temprana}
+\end{figure}
+
+La Fig.~\ref{temprana} permite ver si la población ocupa varias regiones. En Rastrigin de diez variables el fondo muestra un corte con $x_3,\ldots,x_{10}=0$ y los individuos se proyectan sobre $x_1,x_2$. Dos puntos superpuestos pueden tener valores de $f$ distintos. La curva de convergencia sí evalúa las diez coordenadas y conserva la escala original.
+
+
+\section{Diseño experimental}
+Ejecuté el mismo motor de la interfaz desde Python. Mantuve 50 individuos, 16 bits por variable, $p_c=0{,}90$, $p_m=0{,}01$ y un individuo de élite. Cada corrida llegó a 100 generaciones con la parada temprana desactivada. Incluida la población inicial, esto suma 5\,050 evaluaciones por corrida. Reutilicé las semillas de 0 a 9 para que los tres métodos de cada comparación partieran de la misma población con cada semilla.
+
+\textbf{E1. Selección en Rastrigin.} Minimicé $10d+\sum_{j=1}^{d}[x_j^2-10\cos(2\pi x_j)]$ con $d=10$ sobre $[-5{,}12,5{,}12]^{10}$. La función tiene numerosos mínimos locales y mínimo global cero en el origen \cite{rastrigin}. Varié ruleta, torneo ($k=3$) y ranking ($s=1{,}5$), con cruce de un punto y mutación bit-flip.
+
+\textbf{E2. Cruce en Himmelblau.} Minimicé $(x^2+y-11)^2+(x+y^2-7)^2$ sobre $[-5,5]^2$. Hay cuatro mínimos globales con $f=0$, entre ellos $(3,2)$. Comparé uno y dos puntos con cruce uniforme, manteniendo torneo de tres y bit-flip.
+
+\textbf{E3. Mutación en Peaks.} Maximicé la función Peaks de MATLAB \cite{peaks} sobre $[-3,3]^2$, con máximo de referencia $8{,}1062$. Comparé bit-flip, un bit e inversión con torneo de tres y cruce de un punto.
+
+
+
+\section{Resultados y discusión}
+La Tabla~\ref{resultados} resume el mejor valor de la última generación en cada una de las diez corridas. Por elitismo, coincide con el mejor observado durante toda la ejecución. La desviación estándar (DE) es muestral. La media de la tabla resume diez soluciones finales, mientras la media de la Fig.~\ref{terminada} resume los 50 individuos de cada generación.
+\begin{table}[!ht]
+\caption{Mejor valor final por configuración ($n=10$)}
+\label{resultados}\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Operador & Media & Mediana & DE \\ \midrule
+\multicolumn{4}{l}{\emph{E1. Rastrigin, minimizar}}\\
+Ruleta & 12,834 & 11,491 & 4,802\\
+Torneo & 12,077 & 13,121 & 5,058\\
+Ranking lineal & 14,097 & 13,276 & 2,756\\
+\midrule
+\multicolumn{4}{l}{\emph{E2. Himmelblau, minimizar}}\\
+Un punto & 0,013175 & 0,008628 & 0,014098\\
+Dos puntos & 0,008069 & 0,004821 & 0,009840\\
+Uniforme & 0,006621 & 0,003507 & 0,010227\\
+\midrule
+\multicolumn{4}{l}{\emph{E3. Peaks, maximizar}}\\
+Bit-flip por bit & 8,07284 & 8,10460 & 0,05210\\
+Un bit & 8,07335 & 8,10330 & 0,06097\\
+Inversión & 8,09977 & 8,10340 & 0,00891\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{E1.} El torneo alcanzó 2,531 con la semilla 0, el valor más bajo de las 30 corridas de Rastrigin. Al comparar torneo y ruleta semilla por semilla, cada método ganó cinco veces. La diferencia de medias (0,757) y la ventaja de la ruleta en mediana describen aspectos distintos de la distribución. El ranking tuvo menor dispersión, aunque terminó más lejos del óptimo en promedio.
+
+\textbf{E2.} El cruce uniforme obtuvo la menor media y mediana. Su media quedó un 49,7\,\% por debajo de la de un punto. Con la semilla 8, el uniforme llegó a $9{,}90\times10^{-8}$, mientras que con la 0 el menor valor lo dio el cruce de un punto (0,00161). Como cuatro soluciones distintas tienen el mismo valor óptimo, el residuo $f$ permite comparar la calidad de soluciones que terminan en regiones diferentes.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.87\columnwidth]{convergencia.png}
+\caption{La misma corrida de Peaks al completar 100 generaciones (semilla 0, bit-flip). El mejor valor permanece cerca del óptimo mientras el peor todavía fluctúa.}
+\label{terminada}
+\end{figure}
+\textbf{E3.} La inversión tuvo la mayor media y su peor corrida llegó a 8,08045. Los mínimos de bit-flip y de un bit fueron 7,99655 y 7,92894. Bit-flip obtuvo la mayor mediana y la mejor corrida individual (8,10621). Para interpretar la diferencia de estabilidad importa la unidad de $p_m$. En un cromosoma de 32 bits, la probabilidad de al menos un cambio con bit-flip es $1-0{,}99^{32}\approx 27{,}5\,\%$. Los otros dos operadores se activan en el 1\,\% de los hijos, y la inversión de un tramo simétrico puede dejarlo intacto.
+
+\section{Conclusiones}
+Con este presupuesto, el cruce uniforme acercó más la solución de Himmelblau a cero tanto en media como en mediana. En Rastrigin, elegir entre torneo y ruleta depende de cuál de esos resúmenes interese. En Peaks, la inversión redujo la variación entre semillas, aunque bit-flip alcanzó el pico con mayor precisión en su mejor corrida. Los resultados describen diez semillas y una configuración por operador. Para aislar el efecto de la forma de mutar, un segundo ensayo podría igualar la probabilidad de modificar cada cromosoma.
+
+\section*{Declaración de uso de herramientas de IA}
+Usé Claude como asistente de programación para construir el motor del AG, la interfaz y la versión en línea. La mascota de la interfaz se generó con una herramienta de imágenes con IA y es solo decorativa. Los resultados de cada corrida están en \texttt{corridas.csv}.
+\begin{thebibliography}{3}
+\bibitem{mitchell} M. Mitchell, \emph{An Introduction to Genetic Algorithms}. Cambridge, MA, EE.\,UU., MIT Press, 1996.
+\bibitem{rastrigin} S. Surjanovic y D. Bingham, \emph{Rastrigin Function}, Simon Fraser University. \url{https://www.sfu.ca/~ssurjano/rastr.html}
+\bibitem{peaks} MathWorks, \emph{peaks}, documentación de MATLAB. \url{https://www.mathworks.com/help/matlab/ref/peaks.html}
+\end{thebibliography}
+\end{document}

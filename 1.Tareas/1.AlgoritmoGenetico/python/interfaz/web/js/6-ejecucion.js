@@ -5,30 +5,25 @@ function enMarcha(si) {
   document.querySelectorAll("#form input, #form select, #form button").forEach((el) => { el.disabled = si; });
 }
 
-function conectar() {
-  return new Promise((ok) => {
-    if (ws && ws.readyState === WebSocket.OPEN) return ok(ws);
-    ws = new WebSocket(`ws://${location.host}/ws`);
-    ws.onopen = () => ok(ws);
-    ws.onmessage = (ev) => {
-      const m = JSON.parse(ev.data);
-      if (m.tipo === "error") {
-        mostrarErrores(m.mensaje.split("\n"));
-        $("m-estado").textContent = "Error en la configuración";
-        ponerMascota("lamentar", "reposar", 4000);
-        enMarcha(false);
-      } else if (m.tipo === "estado") {
-        dibujarEstado(m);
-        if (m.terminado) {
-          $("m-estado").textContent = `Terminó en la generación ${m.generacion}: ${m.motivo}`;
-          const llegoAlOptimo = Math.abs(m.mejor - FUNCIONES[$("funcion").value].f_optimo) < 1e-3;
-          ponerMascota(llegoAlOptimo ? "celebrar" : "revisar", "reposar", 5000);
-          enMarcha(false);
-        }
-      }
-    };
-    ws.onclose = () => { $("m-estado").textContent = "Se perdió la conexión con el servidor"; ponerMascota("lamentar"); enMarcha(false); };
-  });
+function recibirMensaje(m) {
+  if (m.tipo === "error") {
+    mostrarErrores(m.mensaje.split("\n"));
+    $("m-estado").textContent = "Error en la configuración";
+    ponerMascota("lamentar", "reposar", 4000);
+    enMarcha(false);
+  } else if (m.tipo === "desconectado") {
+    $("m-estado").textContent = "Se perdió la conexión con el servidor";
+    ponerMascota("lamentar");
+    enMarcha(false);
+  } else if (m.tipo === "estado") {
+    dibujarEstado(m);
+    if (m.terminado) {
+      $("m-estado").textContent = `Terminó en la generación ${m.generacion}: ${m.motivo}`;
+      const llegoAlOptimo = Math.abs(m.mejor - FUNCIONES[$("funcion").value].f_optimo) < 1e-3;
+      ponerMascota(llegoAlOptimo ? "celebrar" : "revisar", "reposar", 5000);
+      enMarcha(false);
+    }
+  }
 }
 
 async function iniciar(ev) {
@@ -43,11 +38,11 @@ async function iniciar(ev) {
   $("m-estado").textContent = "Corriendo…";
   ponerMascota("trabajar");
   enMarcha(true);
-  (await conectar()).send(JSON.stringify({ accion: "iniciar", config: cfg, retardo: Number($("retardo").value) / 1000 }));
+  motor.iniciar(cfg, Number($("retardo").value) / 1000, recibirMensaje);
 }
 
 function detener() {
-  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ accion: "detener" }));
+  motor.detener();
   $("m-estado").textContent = "Detenido por el usuario";
   ponerMascota("esperar", "reposar", 4000);
   enMarcha(false);

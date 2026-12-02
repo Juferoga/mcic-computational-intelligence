@@ -1,7 +1,12 @@
 async function inicio() {
   ponerMascota("saludar", "reposar");
   $("mascota-boton").addEventListener("click", tocarMascota);
-  FUNCIONES = await (await fetch("/api/funciones")).json();
+  $("btn-iniciar").disabled = true;
+  $("m-estado").textContent = "Preparando el motor de Python…";
+  await elegirMotor();
+  FUNCIONES = await motor.funciones();
+  $("btn-iniciar").disabled = false;
+  $("m-estado").textContent = `Listo · ${motor.descripcion}`;
 
   document.querySelectorAll(".pestanas button").forEach((b) => b.addEventListener("click", () => abrirPestana(b.dataset.tab)));
   prepararSpins();

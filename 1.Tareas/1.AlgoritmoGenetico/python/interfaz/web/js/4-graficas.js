@@ -12,7 +12,7 @@ const alturaVisible = (f, v) => (f.maximizar ? v : Math.log10(1 + v));
 
 async function dibujarPaisaje(clave) {
   const f = FUNCIONES[clave];
-  if (!malla || malla.clave !== clave) malla = { clave, ...(await (await fetch(`/api/malla/${clave}`)).json()) };
+  if (!malla || malla.clave !== clave) malla = { clave, ...(await motor.malla(clave)) };
   const z = malla.z.map((fila) => fila.map((v) => alturaVisible(f, v)));
   const etiqueta = f.maximizar ? "f" : "log10(1+f)";
   const corte = clave === "rastrigin" && Number($("n_variables").value) > 2 ? " (corte x1–x2, resto en 0)" : "";

@@ -7,7 +7,6 @@ const COLOR = {
 const COLORES_DE_PEOR_A_MEJOR = [[0, "#2C001E"], [0.35, "#77216F"], [0.7, "#E95420"], [1, "#FDF1EC"]];
 
 let FUNCIONES = {};
-let ws = null;
 let historialCSV = [];
 let vista = "nivel";
 let malla = null;

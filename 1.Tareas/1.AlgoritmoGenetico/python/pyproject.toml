@@ -10,7 +10,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

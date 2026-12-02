@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion · Sustentación riesgo de commits</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Tipografía institucional UD: Cambria (títulos) y Times New Roman (texto); Caladea y Tinos son sus equivalentes libres. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&family=Cousine:wght@400;700&display=swap">
+<style>
+/* Teleprompter del presentador. Izquierda: los marcos en orden, el reloj y los controles. Derecha: un bloque por
+   pulsación de → en la presentación; el bloque actual se ve resaltado. Se abre con G desde la presentación. */
+:root {
+  --ink: #1f1d1e;        /* fondo oscuro de sala (sable UD oscurecido) */
+  --panel: #2a2829;
+  --line: #3d3a3b;
+  --text: #eeeceb;       /* blanco cálido, descansa la vista */
+  --dim: #98999a;        /* plata UD */
+  --rojo: #ed3237;       /* gules UD: marca cada pulsación */
+  --oro: #c9b062;        /* oro UD aclarado para fondo oscuro: acciones en escena */
+  --verde: #2fc07a;      /* sinople UD aclarado */
+  --display: Cambria, Caladea, Georgia, serif;
+  --read: "Times New Roman", Tinos, Times, serif;
+  --mono: Cousine, "Courier New", ui-monospace, Menlo, monospace;
+  --tam: 30px;           /* tamaño de lectura, se cambia con A− / A+ */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--read); }
+.app { display: grid; grid-template-columns: 280px minmax(0, 1fr); height: 100%; }
+
+/* ---------- columna izquierda ---------- */
+.rail { border-right: 1px solid var(--line); padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; }
+.rail h1 { font-family: var(--display); font-weight: 700; color: #fff; border-left: 4px solid var(--rojo); padding-left: 10px; font-size: 22px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.rail .sub { color: var(--dim); font-size: 14px; margin: 4px 0 0; }
+.reloj { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
+.reloj .t { font-family: var(--mono); font-size: 34px; font-variant-numeric: tabular-nums; line-height: 1; }
+.reloj .meta { font-size: 13px; color: var(--dim); }
+.reloj .meta b { color: var(--text); font-weight: 400; font-family: var(--mono); }
+.reloj .meta.tarde b { color: var(--rojo); }
+.fila-botones { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 14px; }
+button:hover { border-color: var(--dim); }
+button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+button.primario { border-color: var(--rojo); }
+.marcos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.marcos li button { width: 100%; text-align: left; border: 0; border-radius: 6px; padding: 7px 10px; display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: baseline; color: var(--dim); }
+.marcos li button .n { font-family: var(--mono); font-size: 12px; }
+.marcos li button .d { font-family: var(--mono); font-size: 12px; }
+.marcos li button.hecho { color: #a9b0bb; }
+.marcos li button.actual { background: var(--panel); color: var(--text); }
+.marcos li button.actual .n { color: var(--rojo); }
+.marcos li.cap { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--oro); padding: 12px 10px 4px; }
+.marco-titulo .quien { text-transform: none; letter-spacing: 0; font-family: var(--read); font-size: 14px; color: var(--rojo); }
+.sync { font-size: 13px; margin: 0; color: var(--dim); }
+.sync.ok { color: var(--verde); }
+.ayuda { font-size: 13px; color: var(--dim); line-height: 1.5; margin: 0; }
+kbd { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; }
+
+/* ---------- guion ---------- */
+.guion { overflow-y: auto; scroll-behavior: smooth; padding-block: 28px 40vh; padding-left: 40px; padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.guion-in { max-width: 34em; display: grid; gap: 14px; font-size: var(--tam); }
+.marco-titulo { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-top: 1.4em; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.marco-titulo:first-child { margin-top: 0; }
+.marco-titulo b { color: var(--text); font-weight: 700; letter-spacing: .06em; }
+.marco-titulo .pantalla { text-transform: none; letter-spacing: 0; color: var(--oro); font-family: var(--read); font-size: 14px; }
+.bloque { border-left: 3px solid transparent; padding: 10px 0 10px 18px; cursor: pointer; opacity: .38; transition: opacity .25s, border-color .25s; }
+.bloque:hover { opacity: .6; }
+.bloque.actual { opacity: 1; border-left-color: var(--rojo); }
+.bloque.siguiente { opacity: .6; }
+.bloque p { margin: 0; line-height: 1.5; font-size: 1em; }
+.bloque p + p { margin-top: .5em; }
+.bloque b { color: #fff; }
+.bloque .haz { display: block; font-style: italic; color: var(--oro); font-size: .62em; margin-top: .5em; }
+.pulsa { margin-top: .55em; display: inline-flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.pulsa i { font-style: normal; color: var(--rojo); font-size: 16px; }
+.bloque.actual .pulsa { color: #c3c8d0; }
+.bloque.entrega { border-left-style: dashed; }
+.bloque.entrega .pulsa { color: var(--oro); }
+
+/* ---------- referencia rápida ---------- */
+.referencia { margin-top: 3em; display: grid; gap: 20px; font-size: 17px; }
+.referencia h2 { font-family: var(--display); font-weight: 700; font-size: 24px; margin: 0; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cifras div { background: var(--panel); padding: 12px 14px; }
+.cifras b { display: block; font-family: var(--mono); font-size: 20px; font-variant-numeric: tabular-nums; }
+.cifras span { color: var(--dim); font-size: 14px; }
+.preguntas { display: grid; gap: 10px; }
+.preguntas details { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; background: var(--panel); }
+.preguntas summary { cursor: pointer; font-weight: 700; }
+.preguntas p { margin: 8px 0 0; line-height: 1.55; color: #cfd3da; }
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .rail { border-right: 0; border-bottom: 1px solid var(--line); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-height: 42vh; }
+  .marcos { display: none; }
+  .guion { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  :root { --tam: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .guion { scroll-behavior: auto; } .bloque { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="rail">
+    <div>
+      <h1>Guion</h1>
+      <p class="sub">Sustentación · Riesgo de commits del kernel</p>
+    </div>
+    <div class="reloj">
+      <div class="t" id="tiempo">0:00</div>
+      <div class="meta" id="meta">Meta total: <b>—</b></div>
+      <div class="fila-botones">
+        <button class="primario" id="btn-reloj" type="button">Iniciar</button>
+        <button id="btn-cero" type="button">Reiniciar</button>
+      </div>
+    </div>
+    <div class="fila-botones" aria-label="Tamaño de letra">
+      <button id="btn-menos" type="button" aria-label="Letra más pequeña">A−</button>
+      <button id="btn-mas" type="button" aria-label="Letra más grande">A+</button>
+      <button id="btn-ant" type="button">← Atrás</button>
+      <button id="btn-sig" type="button">Siguiente →</button>
+    </div>
+    <ol class="marcos" id="marcos"></ol>
+    <p class="sync" id="sync">○ Sin conexión con la presentación. Ábrela en otra ventana de este mismo navegador.</p>
+    <p class="ayuda">Cada bloque es <b>una pulsación de <kbd>→</kbd></b> en la presentación. Aquí: <kbd>→</kbd> o <kbd>espacio</kbd> avanza, <kbd>←</kbd> retrocede, clic en un bloque para saltar. <span style="color:var(--oro)">Lo dorado</span> es lo que haces, no lo que dices.</p>
+  </aside>
+
+  <main class="guion" id="guion">
+    <div class="guion-in" id="guion-in"></div>
+    <section class="referencia guion-in" aria-label="Referencia rápida">
+      <h2>Cifras a la mano</h2>
+      <div class="cifras">
+        <div><b>612.811</b><span>commits 2019–2026</span></div>
+        <div><b>0,1202</b><span>AUC-PR del difuso en 2026</span></div>
+        <div><b>91,1 %</b><span>del boosting (meta 90 %)</span></div>
+        <div><b>19,5 % / 16,3 %</b><span>caída difuso / boosting</span></div>
+        <div><b>3,46 %</b><span>prevalencia 2026 (azar)</span></div>
+        <div><b>+33 %</b><span>aporte de la evolución</span></div>
+      </div>
+      <h2>Si preguntan…</h2>
+      <div class="preguntas">
+        <details><summary>¿Por qué AUC-PR?</summary><p>Con 3,46 % de positivos la exactitud da 96,5 % diciendo siempre «no». El AUC-PR mide la lista de marcados y su azar es la prevalencia.</p></details>
+        <details><summary>¿No ajustaste con la prueba?</summary><p>Huella SHA-256 y configuración congelada el 7 nov; la prueba no cambió ningún hiperparámetro. La iteración 2 se decidió solo en validación.</p></details>
+        <details><summary>¿Por qué McNemar sale en contra?</summary><p>Usa un umbral fijo; el difuso marca el doble de commits y con tanto desbalance marcar más es fallar más. Por eso se complementa con AUC-PR e intervalos.</p></details>
+        <details><summary>¿Por qué 0,90 y no 0,95?</summary><p>El artículo usa 0,90, el de E1–E3. Hay archivos de trabajo que dicen 95 %: responde con la historia real (ver la guía de estudio).</p></details>
+        <details><summary>¿Por qué 10 variables en el difuso?</summary><p>Fijadas antes de ver resultados: tamaño, difusión, revisión, propósito y experiencia. Probé 19 en la iteración 2 y no mejoró.</p></details>
+        <details><summary>¿Pittsburgh o Michigan?</summary><p>Pittsburgh: cada individuo es toda la base de reglas, que es lo que evalúa el AUC-PR.</p></details>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+// Guion de la presentación. Un objeto por marco, en el orden de index.html:
+//   id:      el id del <section class="frame"> (así se sincroniza con la presentación)
+//   cap:     (opcional) rótulo de capítulo en la columna izquierda
+//   quien:   quién habla
+//   marco:   nombre corto del marco · pantalla: qué se ve · meta: segundos previstos
+//   bloques: uno por pulsación de → (número de data-paso del marco + 1). Cada bloque:
+//            t: párrafos (admite <b>), haz: (opcional) acción en escena, pulsa: qué pasa al pulsar →
+const A = "Juan";
+const GUION = [
+  { id: "portada", cap: "Inicio", quien: A, marco: "Portada", pantalla: "título", meta: 15, bloques: [
+    { t: ["Buenos días. Soy <b>Juan Felipe Rodríguez</b> y les voy a contar si un modelo de <b>reglas difusas evolucionadas</b> aguanta el cambio de 2026 en el kernel de Linux."], haz: "Iniciar el reloj.", pulsa: "va a «El problema»" },
+  ]},
+  { id: "problema", cap: "Capítulo 1 · El problema", quien: A, marco: "El problema", pantalla: "rama de commits", meta: 60, bloques: [
+    { t: ["Cada punto es un commit en la rama principal del kernel.", "La pregunta es: ¿cuáles de estos van a necesitar una corrección?"], pulsa: "llega la corrección y su arco Fixes:" },
+    { t: ["Meses después llega una corrección que en su mensaje dice <b>Fixes:</b> y el hash del culpable. El kernel deja la etiqueta escrita."], pulsa: "el culpable se pone rojo" },
+    { t: ["Si eso pasa en <b>90 días o menos</b>, el culpable es <b>riesgoso</b>. Eso es lo que quiero predecir al momento de integrar el commit."], pulsa: "aparecen las tres etiquetas" },
+    { t: ["El 81 % de los Fixes: apunta a la causa real, el objetivo es revisar primero lo riesgoso, y en <b>2026</b> el kernel pidió declarar la ayuda de IA con Assisted-by: por eso 2026 es mi prueba de deriva."], pulsa: "va a «Pregunta y criterio»" },
+  ]},
+  { id: "pregunta", quien: A, marco: "Pregunta y criterio", pantalla: "C1, C2, C3", meta: 45, bloques: [
+    { t: ["Comparo un clasificador de <b>hasta 15 reglas difusas</b>, ajustadas con un algoritmo genético, contra la regresión logística y el gradient boosting.", "Y fijé el criterio de éxito <b>antes</b> de ver los datos."], pulsa: "C1" },
+    { t: ["<b>C1:</b> llegar al menos al 90 % del AUC-PR del mejor modelo clásico en 2026."], pulsa: "C2" },
+    { t: ["<b>C2:</b> caer menos que ese modelo al pasar de validación a 2026."], pulsa: "C3" },
+    { t: ["<b>C3:</b> superar al azar con intervalo de confianza y McNemar."], pulsa: "la brecha" },
+    { t: ["Revisé 233 registros con PRISMA, incluí 58 y ninguno lo había hecho con commits ni medido esta deriva con AUC-PR."], pulsa: "va a «De dónde salen los datos»" },
+  ]},
+  { id: "linaje", cap: "Capítulo 2 · Los datos", quien: A, marco: "De dónde salen los datos", pantalla: "embudo", meta: 50, bloques: [
+    { t: ["Cloné el kernel completo y lo leí una vez con git log, sin merges, desde 2014: <b>un millón mil ochenta commits</b>."], pulsa: "etiqueta" },
+    { t: ["De los mensajes salen 151.705 referencias Fixes:; el <b>90,6 %</b> se resuelve contra el historial y eso da la etiqueta."], pulsa: "censura" },
+    { t: ["Quito 26.133 commits con menos de 90 días de observación: su «no riesgoso» todavía no es seguro."], pulsa: "desde 2019" },
+    { t: ["2014 a 2018 no entran como filas; solo sirven para contar la experiencia del autor."], pulsa: "hasta julio" },
+    { t: ["La prueba termina en julio de 2026."], pulsa: "partición" },
+    { t: ["Quedan <b>612.811 commits</b>: 558 mil de desarrollo y 54 mil de prueba, anonimizados y publicados con su huella SHA-256."], pulsa: "va a «Lo que muestran los datos»" },
+  ]},
+  { id: "hallazgos", quien: A, marco: "Lo que muestran los datos", pantalla: "barras por quintil", meta: 40, bloques: [
+    { t: ["Solo el <b>4 %</b> es riesgoso: la exactitud no sirve, por eso uso AUC-PR."], pulsa: "× 12" },
+    { t: ["Los commits grandes son <b>doce veces</b> más riesgosos que los chicos, y crece por escalones."], haz: "Señalar la barra roja de Q5.", pulsa: "deriva" },
+    { t: ["Y el kernel ya cambiaba: más revisión y más correcciones con los años. Por eso medir en el tiempo y usar umbrales por cuantiles."], pulsa: "va a «Cómo se evaluó»" },
+  ]},
+  { id: "evaluacion", cap: "Capítulo 3 · El modelo", quien: A, marco: "Cómo se evaluó", pantalla: "ventanas de tiempo", meta: 50, bloques: [
+    { t: ["Nunca mezclo años al azar."], pulsa: "tres ventanas" },
+    { t: ["Valido en 2023, 2024 y 2025; cada vez entreno con todo lo anterior menos <b>90 días</b>, porque esas etiquetas todavía no existirían."], pulsa: "la prueba con candado" },
+    { t: ["La prueba de 2026 quedó con <b>candado</b>: huella SHA-256 y configuración congelada el 7 de noviembre. Se evaluó con esa configuración, <b>sin reajustar nada</b>."], pulsa: "métricas" },
+    { t: ["La métrica es AUC-PR, cuyo azar es la prevalencia: 3,46 %. Y reporto intervalos, cinco semillas, McNemar y Friedman."], pulsa: "va a «De número a conjunto difuso»" },
+  ]},
+  { id: "fuzzificacion", quien: A, marco: "De número a conjunto difuso", pantalla: "curva y conjuntos", meta: 50, bloques: [
+    { t: ["Tomo un commit real de <b>420 líneas</b>."], pulsa: "el cuantil" },
+    { t: ["La curva de los datos de entrenamiento lo convierte en <b>z = 0,983</b>: es más grande que el 98 % de los commits."], pulsa: "los conjuntos" },
+    { t: ["Ese z cae en tres conjuntos difusos, bajo, medio y alto, con los vértices que ajustó el genético: es <b>alto en 0,98</b>."], pulsa: "las otras variables" },
+    { t: ["Lo mismo con archivos, subsistemas y líneas borradas."], pulsa: "reglas y riesgo" },
+    { t: ["Cada regla multiplica sus condiciones, se pondera por su peso y se combinan: riesgo <b>0,76</b>, revisar primero."], pulsa: "va a «Cómo se entrenó cada modelo»" },
+  ]},
+  { id: "entrenamiento", quien: A, marco: "Cómo se entrenó cada modelo", pantalla: "cinco carriles", meta: 50, bloques: [
+    { t: ["Los cinco modelos ven la misma partición y se eligen con la misma regla: el AUC-PR medio de las tres ventanas."], pulsa: "mayoritaria" },
+    { t: ["La <b>clase mayoritaria</b> es el azar: 0,041."], pulsa: "logística" },
+    { t: ["La <b>logística</b>, con logaritmo y estandarización: 0,149."], pulsa: "boosting" },
+    { t: ["El <b>gradient boosting</b>, unos 200 árboles: 0,158, la mejor referencia."], pulsa: "sin evolución" },
+    { t: ["El <b>difuso sin evolución</b>, con vértices fijos y reglas voraces: 0,121."], pulsa: "difuso-evolutivo" },
+    { t: ["Y el <b>difuso-evolutivo</b>: 0,150 con solo 3 a 6 reglas."], pulsa: "va a «Cómo decide el modelo»" },
+  ]},
+  { id: "difuso", quien: A, marco: "Cómo decide el modelo", pantalla: "red de reglas", meta: 70, bloques: [
+    { t: ["Así decide el modelo. Un typo de una línea: casi nada fluye, riesgo <b>0,06</b>."], pulsa: "driver nuevo" },
+    { t: ["Un driver nuevo de 420 líneas: se encienden R1, R2 y R3, riesgo <b>0,76</b>."], pulsa: "tres subsistemas" },
+    { t: ["Un cambio que toca tres subsistemas: se suman R4 y R5 a R1 y R2, <b>0,71</b>."], pulsa: "limpieza" },
+    { t: ["Y una limpieza que solo borra código: ninguna regla, <b>0</b>.", "Eso es la interpretabilidad: la explicación son las reglas encendidas, sin LIME ni SHAP."], haz: "Si preguntan, mover los controles en vivo.", pulsa: "va a «El algoritmo genético»" },
+  ]},
+  { id: "ag", quien: A, marco: "El algoritmo genético", pantalla: "población", meta: 60, bloques: [
+    { t: ["Cada individuo es un modelo completo: los vértices, en azul, y las reglas encendidas, en rojo. Arranca de la solución voraz."], pulsa: "aptitud" },
+    { t: ["La <b>aptitud</b> es el AUC-PR en 80.000 commits, con castigo por condiciones."], pulsa: "torneo" },
+    { t: ["Para elegir cada padre hago un <b>torneo de 3</b>."], pulsa: "cruce" },
+    { t: ["El <b>cruce</b> hereda reglas completas de uno u otro padre."], pulsa: "mutación" },
+    { t: ["La <b>mutación</b> apaga o enciende reglas y mueve los vértices."], pulsa: "generaciones" },
+    { t: ["Con elitismo, 80 individuos y 140 generaciones. Esta curva es la real: sube rápido y se estabiliza."], pulsa: "va a «Hacia la mejor configuración»" },
+  ]},
+  { id: "escalera", quien: A, marco: "Hacia la mejor configuración", pantalla: "escalera", meta: 50, bloques: [
+    { t: ["Qué cambios me llevaron a la mejor configuración. Parto de la variante sin evolución: 0,121."], pulsa: "evolucionar" },
+    { t: ["Evolucionar ya sube: hasta la peor configuración llega a 0,134."], pulsa: "mutación" },
+    { t: ["Bajar la mutación a 0,05 es lo que más pesa."], pulsa: "población" },
+    { t: ["Más población y generaciones: 0,147."], pulsa: "la elegida" },
+    { t: ["La elegida: 0,1485."], pulsa: "cinco semillas" },
+    { t: ["Con cinco semillas, 0,1495: el 94,8 % del boosting en validación.", "Más reglas, 19 variables o una ventana deslizante no ayudaron."], pulsa: "va a «Resultados 2026»" },
+  ]},
+  { id: "resultados", cap: "Capítulo 4 · Resultados", quien: A, marco: "Resultados 2026", pantalla: "barras validación y prueba", meta: 70, bloques: [
+    { t: ["Ahora la prueba de 2026. Gris es validación, color es 2026."], pulsa: "mayoritaria" },
+    { t: ["La mayoritaria queda en el azar, 0,035."], pulsa: "logística" },
+    { t: ["La logística baja a 0,127."], pulsa: "boosting" },
+    { t: ["El boosting a 0,132: <b>cae 16,3 %</b>."], pulsa: "sin evolución" },
+    { t: ["La evolución aporta un <b>33 %</b> sobre la variante sin evolución."], pulsa: "difuso-evolutivo" },
+    { t: ["Y el difuso-evolutivo queda en 0,120: <b>cae 19,5 %</b>."], pulsa: "veredicto" },
+    { t: ["Veredicto: <b>C1 sí</b>, 91 % del boosting. <b>C2 no</b>, cae más. <b>C3 a medias</b>: es 3,5 veces el azar, pero McNemar favorece a las referencias porque usa un umbral fijo."], pulsa: "va a «Por qué cayó»" },
+  ]},
+  { id: "porque", quien: A, marco: "Por qué cayó", pantalla: "barras por quintil", meta: 45, bloques: [
+    { t: ["Las reglas son claras, y también su punto ciego: en los commits pequeños detecta el <b>0 %</b>; en los grandes, el 87 %."], pulsa: "2026" },
+    { t: ["Y 2026 trae más correcciones pequeñas, justo donde no ve."], pulsa: "umbral" },
+    { t: ["Además, con pocas reglas el puntaje va por escalones y el umbral de 2025 no sirve en 2026: hay que recalibrarlo."], pulsa: "va a «Conclusiones»" },
+  ]},
+  { id: "conclusiones", quien: A, marco: "Conclusiones", pantalla: "tres cifras", meta: 45, bloques: [
+    { t: ["Para cerrar."], pulsa: "91 %" },
+    { t: ["Cinco reglas que se leen logran el <b>91 %</b> del boosting, con 27 parámetros frente a 5.765."], pulsa: "+33 %" },
+    { t: ["La evolución es lo que las hace útiles: <b>+33 %</b>."], pulsa: "no" },
+    { t: ["Pero la interpretabilidad <b>no compró robustez</b>."], pulsa: "siguiente paso" },
+    { t: ["La iteración 2 no mejoró y no la adopté. Lo siguiente es recalibrar el umbral y premiar la estabilidad.", "En una frase: competitivo para ordenar la revisión, frágil para decidir con un corte fijo."], pulsa: "va a «Gracias»" },
+  ]},
+  { id: "cierre", cap: "Cierre", quien: A, marco: "Gracias", pantalla: "gracias", meta: 15, bloques: [
+    { t: ["Muchas gracias. ¿Preguntas?"], haz: "Detener el reloj. Si preguntan por las reglas, volver a «Cómo decide el modelo».", pulsa: "fin" },
+  ]},
+];
+const $ = (s) => document.querySelector(s);
+const plano = [];
+GUION.forEach((m, mi) => m.bloques.forEach((b, bi) => plano.push({ ...b, mi, bi })));
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const metaTotal = GUION.reduce((a, m) => a + m.meta, 0);
+$("#meta").innerHTML = `Meta total: <b>${fmt(metaTotal)}</b> · este marco: <b>—</b>`;
+
+// Pintar el guion y la lista de marcos
+let html = "", i = -1;
+GUION.forEach((m, mi) => {
+  html += `<h2 class="marco-titulo" id="m${mi}"><span>${String(mi + 1).padStart(2, "0")}</span><b>${m.marco}</b><span class="quien">${m.quien}</span><span class="pantalla">en pantalla: ${m.pantalla}</span></h2>`;
+  m.bloques.forEach((b) => {
+    i += 1;
+    html += `<div class="bloque${b.entrega ? " entrega" : ""}" data-i="${i}" tabindex="-1">${b.t.map((x) => `<p>${x}</p>`).join("")}${b.haz ? `<span class="haz">Haz: ${b.haz}</span>` : ""}<span class="pulsa"><i>→</i> ${b.pulsa}</span></div>`;
+  });
+});
+$("#guion-in").innerHTML = html;
+$("#marcos").innerHTML = GUION.map((m, mi) => `${m.cap ? `<li class="cap">${m.cap} · ${m.quien}</li>` : ""}<li><button type="button" data-m="${mi}"><span class="n">${String(mi + 1).padStart(2, "0")}</span><span>${m.marco}</span><span class="d">${fmt(m.meta)}</span></button></li>`).join("");
+
+const bloques = [...document.querySelectorAll(".bloque")];
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+let actual = Math.min(+(leer("guion-actual") || 0), plano.length - 1);
+function ir(i, desplazar = true) {
+  actual = Math.max(0, Math.min(plano.length - 1, i));
+  bloques.forEach((b, j) => { b.classList.toggle("actual", j === actual); b.classList.toggle("siguiente", j === actual + 1); });
+  const mi = plano[actual].mi;
+  document.querySelectorAll("#marcos button[data-m]").forEach((b) => { b.classList.toggle("actual", +b.dataset.m === mi); b.classList.toggle("hecho", +b.dataset.m < mi); });
+  if (desplazar) bloques[actual].scrollIntoView({ block: "center" });
+  guardar("guion-actual", actual);
+  pintarMeta();
+}
+bloques.forEach((b) => b.addEventListener("click", () => ir(+b.dataset.i)));
+document.querySelectorAll("#marcos button[data-m]").forEach((b) => b.addEventListener("click", () => ir(plano.findIndex((p) => p.mi === +b.dataset.m))));
+$("#btn-sig").addEventListener("click", () => ir(actual + 1));
+$("#btn-ant").addEventListener("click", () => ir(actual - 1));
+addEventListener("keydown", (e) => {
+  if (e.target.closest("summary, input")) return;
+  if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key)) { e.preventDefault(); ir(actual + 1); }
+  if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); ir(actual - 1); }
+});
+
+// Tamaño de letra
+let tam = +(leer("guion-tam") || 0) || null;
+function aplicarTam() { if (tam) document.documentElement.style.setProperty("--tam", tam + "px"); }
+$("#btn-mas").addEventListener("click", () => { tam = Math.min(48, (tam || parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tam"))) + 2); aplicarTam(); guardar("guion-tam", tam); });
+$("#btn-menos").addEventListener("click", () => { tam = Math.max(16, (tam || parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tam"))) - 2); aplicarTam(); guardar("guion-tam", tam); });
+aplicarTam();
+
+// Reloj: tiempo transcurrido frente a la meta total y a la meta acumulada del marco actual.
+let inicio = 0, acumulado = 0, corriendo = false, wake = null;
+function transcurrido() { return acumulado + (corriendo ? (performance.now() - inicio) / 1000 : 0); }
+function pintarMeta() {
+  const t = transcurrido();
+  $("#tiempo").textContent = fmt(t);
+  const mi = plano[actual].mi;
+  const hasta = GUION.slice(0, mi + 1).reduce((a, m) => a + m.meta, 0);
+  const meta = $("#meta");
+  meta.classList.toggle("tarde", corriendo && t > hasta + 10);
+  meta.innerHTML = `Meta total: <b>${fmt(metaTotal)}</b> · terminar este marco hacia <b>${fmt(hasta)}</b>`;
+}
+setInterval(() => { if (corriendo) pintarMeta(); }, 500);
+$("#btn-reloj").addEventListener("click", async () => {
+  if (corriendo) { acumulado = transcurrido(); corriendo = false; $("#btn-reloj").textContent = "Seguir"; wake?.release?.(); wake = null; }
+  else {
+    inicio = performance.now(); corriendo = true; $("#btn-reloj").textContent = "Pausar";
+    try { wake = await navigator.wakeLock?.request("screen"); } catch (e) { wake = null; }
+  }
+  pintarMeta();
+});
+$("#btn-cero").addEventListener("click", () => { acumulado = 0; inicio = performance.now(); pintarMeta(); });
+
+// Seguir a la presentación: en cada movimiento emite {id, paso} por BroadcastChannel (mismo navegador y mismo sitio).
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("presentacion") : null;
+canal?.addEventListener("message", (e) => {
+  const { id, paso } = e.data || {};
+  if (!id) return;
+  const sync = $("#sync");
+  sync.classList.add("ok");
+  const i = plano.findIndex((p) => GUION[p.mi].id === id && p.bi === paso);
+  sync.textContent = i < 0 ? "● Sincronizado · este marco no está en el guion" : `● Sincronizado · habla ${GUION[plano[i].mi].quien}`;
+  if (i >= 0 && i !== actual) ir(i);
+});
+canal?.postMessage({ pedir: true });
+
+ir(actual);
+</script>
+
+</body>
+</html>
