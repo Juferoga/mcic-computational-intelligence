@@ -308,3 +308,6 @@ svg .rejilla { stroke: #EEEAE2; stroke-width: 1; }
 #hud-top .marca { cursor: pointer; }
 .reloj-punto { cursor: pointer; padding: 0; box-sizing: content-box; outline: 6px solid transparent; }
 .reloj-hud:not(.corriendo) .reloj-punto { background: transparent; border: 2px solid var(--muted); width: 6px; height: 6px; }
+/* El título del centro queda fijo en el centro de la pantalla, aunque aparezca el reloj a la derecha */
+#hud-top .hud-centro { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); }
+@media (max-width: 1199px) { #hud-top .hud-centro { position: static; transform: none; } }   /* en pantallas angostas no hay sitio: vuelve al flujo para no chocar con el reloj */
