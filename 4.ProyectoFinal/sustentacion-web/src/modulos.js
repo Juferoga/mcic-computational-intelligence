@@ -16,11 +16,11 @@ const COLOR = {
   difuso_evolutivo: "var(--ud-rojo)",
 };
 const NOMBRE = {
-  mayoritaria: "Clase mayoritaria",
+  mayoritaria: "Azar",
   logistica: "Reg. logística",
   gboosting: "Gradient boosting",
-  difuso_sin_evolucion: "Difuso sin evolución",
-  difuso_evolutivo: "Difuso-evolutivo",
+  difuso_sin_evolucion: "Reglas sin evolución",
+  difuso_evolutivo: "Reglas evolucionadas",
 };
 const coma = (v, n = 3) => v.toFixed(n).replace(".", ",");
 const pct = (v, n = 1) => coma(v * 100, n) + " %";
@@ -135,8 +135,8 @@ const prevalencia = conBarras((el) => {
 const quintiles = conBarras((el) => {
   const q = datos.quintiles;
   barras(el, {
-    titulo: "Prevalencia por quintil de tamaño (2019–2025)",
-    cats: ["Q1", "Q2", "Q3", "Q4", ["Q5", "(grandes)"]],
+    titulo: "Porcentaje de riesgosos según el tamaño del cambio (2019 a 2025)",
+    cats: [["muy", "chicos"], "chicos", "medianos", "grandes", ["muy", "grandes"]],
     series: [
       { nombre: "líneas añadidas", color: "var(--ud-rojo)", valores: q.lineas_add },
       { nombre: "archivos", color: "var(--ud-oro)", valores: q.n_archivos },
@@ -174,7 +174,7 @@ const deriva = {
 // ------------------------------------------------------------------ modelo difuso
 const M = datos.modelo;
 const TERM = ["bajo", "medio", "alto"];
-const ETQ_VAR = { lineas_add: "líneas añadidas", lineas_del: "líneas borradas", n_archivos: "archivos", n_subsistemas: "subsistemas" };
+const ETQ_VAR = { lineas_add: "líneas añadidas", lineas_del: "líneas borradas", n_archivos: "archivos", n_subsistemas: "partes del kernel" };
 
 function aZ(variable, x) {
   const t = M.cdf[variable];
@@ -348,14 +348,14 @@ const sensibilidad = {
 const ORDEN = ["mayoritaria", "logistica", "gboosting", "difuso_sin_evolucion", "difuso_evolutivo"];
 const comparacion = conBarras((el) => {
   barras(el, {
-    titulo: "AUC-PR: validación (2023–2025) contra prueba (2026)",
-    cats: [["Mayoritaria"], ["Logística"], ["Gradient", "boosting"], ["Difuso sin", "evolución"], ["Difuso-", "evolutivo"]],
+    titulo: "Puntaje antes (2023 a 2025) y en la prueba (2026)",
+    cats: [["Azar"], ["Logística"], ["Gradient", "boosting"], ["Reglas sin", "evolución"], ["Reglas", "evolucionadas"]],
     series: [
-      { nombre: "validación", color: "var(--ud-plata)", valores: ORDEN.map((m) => datos.modelos[m].val) },
+      { nombre: "antes", color: "var(--ud-plata)", valores: ORDEN.map((m) => datos.modelos[m].val) },
       { nombre: "prueba 2026", color: "var(--ud-rojo)", colores: ORDEN.map((m) => COLOR[m]), valores: ORDEN.map((m) => datos.modelos[m].test) },
     ],
     max: 0.18, ticks: [0, 0.04, 0.08, 0.12, 0.16], fmtEje: (t) => coma(t, 2), fmtValor: (v) => coma(v, 3),
-    linea: { valor: datos.prueba.prevalencia, texto: "prevalencia 2026 = azar" },
+    linea: { valor: datos.prueba.prevalencia, texto: "azar" },
   });
 });
 
@@ -412,11 +412,11 @@ const assisted = conBarras((el) => {
 const errores = conBarras((el) => {
   const q = ["Q1", "Q2", "Q3", "Q4", "Q5"];
   barras(el, {
-    titulo: "Difuso-evolutivo en 2026, por quintil de líneas añadidas",
-    cats: [["Q1", "(chicos)"], "Q2", "Q3", "Q4", ["Q5", "(grandes)"]],
+    titulo: "2026: riesgosos que detecta el modelo, según el tamaño",
+    cats: [["muy", "chicos"], "chicos", "medianos", "grandes", ["muy", "grandes"]],
     series: [
-      { nombre: "prevalencia", color: "var(--ud-plata)", valores: q.map((k) => datos.errores_quintil[k].prev) },
-      { nombre: "sensibilidad del modelo", color: "var(--ud-rojo)", valores: q.map((k) => datos.errores_quintil[k].sens) },
+      { nombre: "riesgosos", color: "var(--ud-plata)", valores: q.map((k) => datos.errores_quintil[k].prev) },
+      { nombre: "detectados por el modelo", color: "var(--ud-rojo)", valores: q.map((k) => datos.errores_quintil[k].sens) },
     ],
     max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmtEje: (t) => pct(t, 0), fmtValor: (v) => pct(v, 0),
   });
@@ -487,11 +487,11 @@ const trazos = {
 const escalera = conBarras((el) => {
   const e = datos.escalera;
   barras(el, {
-    titulo: "AUC-PR medio en validación, paso a paso",
-    cats: [["sin", "evolución"], ["evolucionar", "(peor)"], ["mutación", "0,05"], ["población 80", "140 gen."], ["elegida", "(15 reglas)"], ["media de", "5 semillas"]],
+    titulo: "Puntaje antes de la prueba, cambio a cambio",
+    cats: [["sin", "evolución"], ["evolucionar"], ["menos", "mutación"], ["más", "modelos"], ["elegida", "(15 reglas)"], ["promedio de", "5 repeticiones"]],
     series: [{ color: "var(--ud-azur)", colores: e.map((_, i) => (i === 0 ? "var(--ud-sable)" : i === 4 ? "var(--ud-rojo)" : "var(--ud-azur)")), valores: e.map((x) => x[1]) }],
     max: 0.18, ticks: [0, 0.04, 0.08, 0.12, 0.16], fmtEje: (t) => coma(t, 2), fmtValor: (v) => coma(v, 4),
-    linea: { valor: datos.escalera_gb, texto: `gradient boosting ${coma(datos.escalera_gb, 4)}`, izq: true },
+    linea: { valor: datos.escalera_gb, texto: `mejor modelo clásico ${coma(datos.escalera_gb, 4)}`, izq: true },
   });
 });
 
@@ -523,8 +523,8 @@ const AG = {
     const N = 10, y0 = 34, alto = 36;
     this.ind = Array.from({ length: N }, (_, i) => ({ reglas: Array.from({ length: 5 }, () => az() < 0.55), apt: 0.06 + az() * 0.09, i }));
     this.ind[0].reglas = [true, true, true, true, true]; // la solución voraz sembrada
-    nodo("text", { x: 0, y: 18, "font-size": 14, class: "t-titulo" }, svg, "población");
-    nodo("text", { x: 250, y: 18, "font-size": 14, class: "t-titulo" }, svg, "aptitud");
+    nodo("text", { x: 0, y: 18, "font-size": 14, class: "t-titulo" }, svg, "modelos");
+    nodo("text", { x: 250, y: 18, "font-size": 14, class: "t-titulo" }, svg, "puntaje");
     const filas = nodo("g", {}, svg);
     this.filas = this.ind.map((d, i) => {
       const g = nodo("g", { class: "individuo", transform: `translate(0 ${y0 + i * alto})` }, filas);
@@ -533,7 +533,7 @@ const AG = {
       d.reglas.forEach((on, k) => nodo("rect", { class: "gen", x: 66 + k * 30, y: 0, width: 26, height: 22, rx: 4, style: `fill:${on ? "var(--ud-rojo)" : "#D6D1C7"}` }, g));
       const barra = nodo("rect", { class: "apt", x: 250, y: 5, width: 0, height: 12, rx: 3, style: "fill:var(--ud-oro)" }, g);
       const val = nodo("text", { x: 256, y: 16, "font-size": 12.5, class: "t-fuerte", opacity: 0 }, g, coma(d.apt, 3));
-      if (i === 0) nodo("text", { x: -10, y: 16, "font-size": 11.5, "text-anchor": "end" }, g, "voraz");
+      if (i === 0) nodo("text", { x: -10, y: 16, "font-size": 11.5, "text-anchor": "end" }, g, "inicial");
       return { g, barra, val };
     });
     // Zona de operaciones a la derecha.
@@ -559,7 +559,7 @@ const AG = {
     nodo("line", { class: "eje-linea", x1: 0, x2: 250, y1: 410, y2: 410 }, this.curva);
     nodo("path", { class: "serie-ag", d: camino(h.map(([g, m]) => [cx(g), cy(m)])), fill: "none", style: "stroke:var(--ud-rojo)", "stroke-width": 3 }, this.curva);
     nodo("path", { d: camino(h.map(([g, , md]) => [cx(g), cy(md)])), fill: "none", style: "stroke:var(--ud-azur)", "stroke-width": 2, opacity: 0.8 }, this.curva);
-    nodo("text", { x: 0, y: 52, "font-size": 13 }, this.curva, `mejor: ${coma(h[0][1], 3)} → ${coma(h[h.length - 1][1], 3)} (curva real)`);
+    nodo("text", { x: 0, y: 52, "font-size": 13 }, this.curva, `el mejor pasa de ${coma(h[0][1], 3)} a ${coma(h[h.length - 1][1], 3)} (curva real)`);
   },
   entrar(el, paso) { this.paso(el, paso); },
   paso(el, n) {
@@ -583,7 +583,7 @@ const AG = {
         if (i === g1 || i === g2) f.g.querySelector(".marco-ind").setAttribute("stroke", "var(--ud-rojo)");
       });
     }
-    const textos = ["", "1 · aptitud de cada uno", "2 · torneos de 3", "3 · cruce por reglas", "4 · mutación", "5 · 140 generaciones"];
+    const textos = ["", "1. Puntaje de cada uno", "2. Compiten de a 3", "3. Se mezclan dos padres", "4. Cambios al azar", "5. 140 generaciones"];
     this.etq.textContent = textos[n] || "";
     const mostrar = (g, v) => gsap.to(g, { opacity: v ? 1 : 0, duration: t });
     mostrar(this.p1, n >= 2 && n <= 4); mostrar(this.p2, n >= 2 && n <= 4);
@@ -600,7 +600,7 @@ const AG = {
       });
       gsap.to(this.h.querySelector(".v"), { fill: n >= 4 ? "#0B5C7A" : "#1291C0", duration: t });
     }
-    this.nota.textContent = n === 3 ? "azul: del padre 1 · dorado: del padre 2" : n === 4 ? "la regla 4 cambió y los vértices se movieron" : "";
+    this.nota.textContent = n === 3 ? "azul: del padre 1, dorado: del padre 2" : n === 4 ? "la regla 4 cambió y los límites se movieron" : "";
     mostrar(this.nota, n === 3 || n === 4);
     mostrar(this.curva, n >= 5);
     if (n >= 5) { const p = this.curva.querySelector(".serie-ag"); const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur(1.6) }); }
@@ -623,9 +623,9 @@ const redReglas = {
     const yt = (i, k) => yv(i) - 38 + k * 38;
     const yr = (j) => 60 + j * 105;
     const X = { v: 70, t: 300, r: 610, s: 850 };
-    const CORTO = { lineas_add: "líneas+", lineas_del: "líneas−", n_archivos: "archivos", n_subsistemas: "subsist." };
+    const CORTO = { lineas_add: "añadidas", lineas_del: "borradas", n_archivos: "archivos", n_subsistemas: "partes" };
     const capas = { lineas: nodo("g", {}, svg), nodos: nodo("g", {}, svg) };
-    ["variable", "término difuso", "regla", "riesgo"].forEach((t, i) => nodo("text", { x: [X.v, X.t, X.r, X.s][i], y: 18, "text-anchor": "middle", class: "t-titulo" }, svg, t));
+    ["dato", "palabra", "regla", "riesgo"].forEach((t, i) => nodo("text", { x: [X.v, X.t, X.r, X.s][i], y: 18, "text-anchor": "middle", class: "t-titulo" }, svg, t));
     this.l = { vt: [], tr: [], rs: [] };
     const usados = new Set(M.reglas.flatMap((r) => r.ants.map(([v, t]) => `${v}|${t}`)));
     // Líneas variable → término
@@ -677,7 +677,7 @@ const redReglas = {
     this.anillo = nodo("circle", { r: 50, style: "fill:#fff;stroke:var(--ud-rojo)", "stroke-width": 3 }, gs);
     this.relleno = nodo("circle", { r: 0, style: "fill:var(--ud-rojo)", opacity: 0.18 }, gs);
     this.sv = nodo("text", { y: 9, "text-anchor": "middle", "font-size": 26, class: "t-fuerte", style: "font-family:var(--titulo)" }, gs, "");
-    nodo("text", { y: 76, "text-anchor": "middle", "font-size": 13 }, gs, "s = 1 − ∏(1 − w·μ)");
+    nodo("text", { y: 76, "text-anchor": "middle", "font-size": 13 }, gs, "se combinan los aportes");
 
     // Controles
     const ctrl = el.querySelector(".controles-red");
@@ -744,8 +744,8 @@ const linaje = {
     const x0 = 390, ancho = 720, esc = (n) => (n / L.minados) * ancho;
     const miles = (n) => n.toLocaleString("de-DE");
     const filas = [
-      { y: 40, txt: "git log --no-merges desde 2014", sub: `clon de torvalds/linux · corte ${L.corte}`, n: L.minados },
-      { y: 140, txt: "con 90 días de observación", sub: `− ${miles(L.censurados)} censurados`, n: L.observados, fuera: L.censurados },
+      { y: 40, txt: "todos los cambios desde 2014", sub: `copia completa del kernel, hasta el ${L.corte}`, n: L.minados },
+      { y: 140, txt: "con 90 días para ver si fallaron", sub: `− ${miles(L.censurados)} muy recientes para saberlo`, n: L.observados, fuera: L.censurados },
       { y: 230, txt: "desde 2019", sub: `− ${miles(L.previos_2019)} de 2014–2018 (solo para la experiencia)`, n: L.desde_2019, fuera: L.previos_2019 },
       { y: 320, txt: "hasta julio de 2026", sub: `− ${miles(L.despues_julio_2026)} de agosto en adelante`, n: L.final, fuera: L.despues_julio_2026 },
     ];
@@ -761,18 +761,18 @@ const linaje = {
     });
     // Paso 1: la etiqueta sale de los Fixes: resueltos.
     const et = nodo("g", { opacity: 0 }, svg);
-    nodo("rect", { x: x0, y: 88, width: 560, height: 34, rx: 17, style: "fill:var(--ud-rojo-suave);stroke:var(--ud-rojo)", "stroke-width": 1.5 }, et);
+    nodo("rect", { x: x0, y: 88, width: 650, height: 34, rx: 17, style: "fill:var(--ud-rojo-suave);stroke:var(--ud-rojo)", "stroke-width": 1.5 }, et);
     nodo("text", { x: x0 + 18, y: 111, "font-size": 16, style: "fill:var(--ud-rojo-osc);font-family:var(--mono)" }, et,
-      L.fixes ? `${miles(L.fixes)} Fixes: → ${miles(L.fixes_resueltas)} resueltos (${coma((100 * L.fixes_resueltas) / L.fixes, 1)} %) → etiqueta` : "Fixes: resueltos → etiqueta riesgoso");
+      L.fixes ? `${miles(L.fixes)} avisos de corrección, ${miles(L.fixes_resueltas)} encontrados: la etiqueta` : "avisos de corrección encontrados: así sale la etiqueta");
     this.g.splice(1, 0, { g: et, b: null });
     // Paso 5: la partición en desarrollo y prueba.
     const fin = nodo("g", { opacity: 0 }, svg);
     const dev = datos.dataset.desarrollo, pru = datos.dataset.prueba;
-    nodo("text", { x: 0, y: 430, "font-size": 19, class: "t-fuerte", style: "font-family:var(--mono)" }, fin, "partición en el tiempo");
-    nodo("text", { x: 0, y: 454, "font-size": 15 }, fin, "22 variables · autores con SHA-256");
+    nodo("text", { x: 0, y: 430, "font-size": 19, class: "t-fuerte", style: "font-family:var(--mono)" }, fin, "separados por fecha");
+    nodo("text", { x: 0, y: 454, "font-size": 15 }, fin, "22 datos por cambio, autores anonimizados");
     nodo("rect", { class: "lin", x: x0, y: 410, width: esc(dev), height: 40, rx: 6, style: "fill:var(--ud-azur)", "data-w": esc(dev) }, fin);
     nodo("rect", { class: "lin", x: x0 + esc(dev) + 4, y: 410, width: esc(pru), height: 40, rx: 6, style: "fill:var(--ud-rojo)", "data-w": esc(pru) }, fin);
-    nodo("text", { x: x0 + 14, y: 437, "font-size": 17, class: "t-fuerte", style: "fill:#fff;font-family:var(--mono)" }, fin, `${miles(dev)} desarrollo 2019–2025`);
+    nodo("text", { x: x0 + 14, y: 437, "font-size": 17, class: "t-fuerte", style: "fill:#fff;font-family:var(--mono)" }, fin, `${miles(dev)} para aprender (2019 a 2025)`);
     nodo("text", { x: x0 + esc(dev) + esc(pru) + 14, y: 437, "font-size": 17, class: "t-fuerte", style: "fill:var(--ud-rojo-osc);font-family:var(--mono)" }, fin, `${miles(pru)} prueba 2026`);
     this.g.push({ g: fin, b: null });
   },
@@ -806,11 +806,11 @@ const fuzzificacion = {
     // Panel 1: distribución empírica (ECDF) de líneas añadidas, eje x logarítmico.
     const P1 = capa(1);
     const lx = (x) => 70 + (Math.log1p(x) / Math.log1p(3000)) * 440, ly = escala(0, 1, 330, 60);
-    nodo("text", { x: 70, y: 30, class: "t-titulo" }, P1, "1 · líneas añadidas → cuantil");
+    nodo("text", { x: 70, y: 30, class: "t-titulo" }, P1, "1. ¿Cuántos cambios tienen menos líneas?");
     for (const t of [0, 0.5, 1]) { nodo("line", { class: "rejilla", x1: 70, x2: 510, y1: ly(t), y2: ly(t) }, P1); nodo("text", { x: 60, y: ly(t) + 5, "text-anchor": "end", "font-size": 14 }, P1, coma(t, 1)); }
     nodo("line", { class: "eje-linea", x1: 70, x2: 510, y1: 330, y2: 330 }, P1);
     for (const x of [0, 10, 100, 1000]) nodo("text", { x: lx(x), y: 352, "text-anchor": "middle", "font-size": 14 }, P1, x.toLocaleString("de-DE"));
-    nodo("text", { x: 290, y: 378, "text-anchor": "middle", "font-size": 14 }, P1, "líneas añadidas (escala log) · curva: fracción de commits de entrenamiento con menos líneas");
+    nodo("text", { x: 290, y: 378, "text-anchor": "middle", "font-size": 14 }, P1, "líneas añadidas; la curva dice qué parte de los cambios tiene menos");
     const pts = M.cdf[v0].filter(([x]) => x <= 3000).map(([x, zz]) => [lx(x), ly(zz)]);
     nodo("path", { d: camino(pts), fill: "none", style: "stroke:var(--ud-azur)", "stroke-width": 4 }, P1);
     nodo("circle", { cx: lx(valor), cy: 330, r: 8, style: "fill:var(--ud-rojo)" }, P1);
@@ -820,17 +820,17 @@ const fuzzificacion = {
     const P2 = capa();
     nodo("path", { class: "trazo-fz", d: `M${lx(valor)} 330 V${ly(z)} H70`, fill: "none", style: "stroke:var(--ud-rojo)", "stroke-width": 2.5, "stroke-dasharray": "7 6" }, P2);
     nodo("circle", { cx: lx(valor), cy: ly(z), r: 7, style: "fill:var(--ud-rojo)" }, P2);
-    nodo("rect", { x: 78, y: ly(z) + 12, width: 300, height: 30, rx: 15, style: "fill:var(--ud-rojo-suave);stroke:var(--ud-rojo)" }, P2);
-    nodo("text", { x: 92, y: ly(z) + 33, "font-size": 16, class: "t-fuerte", style: "fill:var(--ud-rojo-osc);font-family:var(--mono)" }, P2, `z = ${coma(z, 3)} (más que el ${Math.round(z * 100)} %)`);
+    nodo("rect", { x: 78, y: ly(z) + 12, width: 372, height: 30, rx: 15, style: "fill:var(--ud-rojo-suave);stroke:var(--ud-rojo)" }, P2);
+    nodo("text", { x: 92, y: ly(z) + 33, "font-size": 16, class: "t-fuerte", style: "fill:var(--ud-rojo-osc);font-family:var(--mono)" }, P2, `más grande que el ${Math.round(z * 100)} % de los cambios`);
 
     // Paso 2: z sobre los tres conjuntos difusos (vértices reales de la semilla 11).
     const P3 = capa();
     const [a, b, c] = M.vertices[v0];
     const rx = escala(0, 1, 640, 1200), ry = escala(0, 1, 330, 60);
-    nodo("text", { x: 640, y: 30, class: "t-titulo" }, P3, "2 · cuantil → bajo · medio · alto");
+    nodo("text", { x: 640, y: 30, class: "t-titulo" }, P3, "2. Ese porcentaje se lee como bajo, medio o alto");
     nodo("line", { class: "eje-linea", x1: 640, x2: 1200, y1: 330, y2: 330 }, P3);
     for (const t of [0, 0.5, 1]) nodo("text", { x: rx(t), y: 352, "text-anchor": "middle", "font-size": 14 }, P3, coma(t, 1));
-    nodo("text", { x: 920, y: 378, "text-anchor": "middle", "font-size": 14 }, P3, `vértices ajustados por el AG: a = ${coma(a, 2)} · b = ${coma(b, 2)} · c = ${coma(c, 2)}`);
+    nodo("text", { x: 920, y: 378, "text-anchor": "middle", "font-size": 14 }, P3, "los límites de cada palabra los ajustó el algoritmo genético");
     const col = { bajo: "var(--ud-azur)", medio: "var(--ud-oro)", alto: "var(--ud-rojo)" };
     const m = mus(z, [a, b, c]);
     TERM.forEach((t) => {
@@ -841,13 +841,13 @@ const fuzzificacion = {
     nodo("text", { x: rx(0.8), y: 52, "font-size": 16, class: "t-fuerte", style: `fill:${col.alto}` }, P3, "alto");
     nodo("path", { class: "trazo-fz", d: `M${rx(z)} 330 V60`, fill: "none", style: "stroke:var(--ud-sable)", "stroke-width": 2.5, "stroke-dasharray": "6 6" }, P3);
     TERM.forEach((t) => nodo("circle", { cx: rx(z), cy: ry(m[t]), r: 8, style: `fill:${col[t]};stroke:#fff`, "stroke-width": 2 }, P3));
-    nodo("text", { x: rx(z) - 14, y: 300, "text-anchor": "end", "font-size": 15, class: "t-fuerte", style: "font-family:var(--mono)" }, P3, `alto ${coma(m.alto, 2)} · medio ${coma(m.medio, 2)} · bajo ${coma(m.bajo, 2)}`);
+    nodo("text", { x: rx(z) - 14, y: 300, "text-anchor": "end", "font-size": 15, class: "t-fuerte", style: "font-family:var(--mono)" }, P3, `alto ${coma(m.alto, 2)}, medio ${coma(m.medio, 2)}, bajo ${coma(m.bajo, 2)}`);
     nodo("path", { d: "M530 200 H620", style: "stroke:var(--ud-rojo)", "stroke-width": 3, fill: "none" }, P3);
     nodo("path", { d: "M616 192 l12 8 l-12 8 z", style: "fill:var(--ud-rojo)" }, P3);
 
     // Paso 3: las otras variables, ya convertidas.
     const P4 = capa();
-    nodo("text", { x: 70, y: 430, class: "t-titulo" }, P4, "3 · lo mismo con cada variable del commit");
+    nodo("text", { x: 70, y: 430, class: "t-titulo" }, P4, "3. Lo mismo con cada dato del cambio");
     const usados = [["lineas_add", "alto"], ["n_archivos", "alto"], ["n_subsistemas", "medio"], ["lineas_del", "bajo"]];
     usados.forEach(([v, t], i) => {
       const x = 70 + i * 290;
@@ -859,12 +859,12 @@ const fuzzificacion = {
 
     // Paso 4: reglas (Y = producto, por el peso) y el puntaje (O probabilístico).
     const P5 = capa();
-    nodo("text", { x: 70, y: 530, class: "t-titulo" }, P5, "4 · reglas y riesgo");
+    nodo("text", { x: 70, y: 530, class: "t-titulo" }, P5, "4. Las reglas dan el riesgo");
     const partes = M.reglas.map((r, j) => ({ r, j, ...res.reglas[j] })).filter((x) => x.act > 0.01);
-    const textos = partes.map(({ r, j, act, aporte }) => `R${j + 1}: ${r.ants.length > 1 ? r.ants.map(([v, t]) => coma(res.mu[v][t], 2)).join(" × ") + " = " : ""}${coma(act, 2)} → × ${coma(r.peso, 2)} = ${coma(aporte, 2)}`);
+    const textos = partes.map(({ j, aporte }) => `la regla ${j + 1} aporta ${coma(aporte, 2)}`);
     textos.forEach((tx, i) => nodo("text", { x: 70 + i * 360, y: 558, "font-size": 15, style: "font-family:var(--mono)" }, P5, tx));
     nodo("text", { x: 70, y: 590, "font-size": 18, class: "t-fuerte", style: "fill:var(--ud-rojo-osc);font-family:var(--mono)" }, P5,
-      `s = 1 − ${partes.map((p) => `(1 − ${coma(p.aporte, 2)})`).join("·")} = ${coma(res.s, 2)}  → riesgo alto, revisar primero`);
+      `riesgo final: ${coma(res.s, 2)}, alto: revisar primero`);
   },
   entrar(el, paso) { this.paso(el, paso); },
   paso(el, n) {

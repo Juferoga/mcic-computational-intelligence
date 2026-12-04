@@ -222,14 +222,14 @@ function avisar() {
   if (f) canal?.postMessage({ id: f.id, paso, general });
 }
 
-const nombreCap = (c) => (c > 0 && c < ULTIMO ? `Capítulo ${c} · ${CAPITULOS[c]}` : CAPITULOS[c]);
+const nombreCap = (c) => (c > 0 && c < ULTIMO ? `Capítulo ${c}: ${CAPITULOS[c]}` : CAPITULOS[c]);
 
 function actualizarHud() {
   avisar();
   const f = frames[actual];
   document.body.style.setProperty("--linea-actual", COLOR_CAP[f.cap]);
   document.querySelector("[data-hud-cap]").textContent = general ? "Vista general" : nombreCap(f.cap);
-  document.querySelector("[data-hud-titulo]").textContent = general ? "Haz clic en un marco" : f.titulo + (f.pasos ? `  ·  ${paso}/${f.pasos}` : "");
+  document.querySelector("[data-hud-titulo]").textContent = general ? "Haz clic en un marco" : f.titulo + (f.pasos ? `, ${paso} de ${f.pasos}` : "");
   document.querySelector("[data-contador]").textContent = `${String(actual + 1).padStart(2, "0")} / ${frames.length}`;
   document.querySelector("[data-nota]").textContent = f.el.querySelector(".nota")?.textContent.trim() ?? "";
   pista.querySelector(".relleno").style.width = `${xParada(actual)}%`;
