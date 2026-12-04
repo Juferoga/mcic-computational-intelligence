@@ -165,6 +165,7 @@ ul.mini-conceptos li::before { content: ""; position: absolute; left: 4px; top: 
 /* ---------- Cierre ---------- */
 .frame.cierre { background: radial-gradient(800px 600px at 0% 0%, rgba(18, 145, 192, 0.07), transparent 60%), var(--papel); }
 .cierre .frame-in { align-items: center; justify-content: center; text-align: center; padding: 80px; gap: 12px; }
+.cierre .frame-in > :last-child { margin-bottom: 0; }   /* la regla general lo empujaba hacia arriba */
 .cierre-caja { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .cierre-caja h2 { font-size: 150px; line-height: 0.9; }
 .cierre-caja h2 em { color: var(--ud-rojo); }
