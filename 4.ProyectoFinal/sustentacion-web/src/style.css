@@ -304,3 +304,4 @@ svg .rejilla { stroke: #EEEAE2; stroke-width: 1; }
 .reloj-panel input { width: 70px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--hud-borde); font: inherit; font-family: var(--mono); background: transparent; color: inherit; }
 .reloj-botones { display: flex; gap: 8px; }
 .reloj-panel p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+#hud-top .marca { cursor: pointer; }
