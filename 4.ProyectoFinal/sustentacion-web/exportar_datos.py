@@ -180,5 +180,13 @@ for v, val in ej.items():
     }
 
 destino = Path(__file__).parent / "src/datos.json"
+# Fondo de la presentación: commits observados y riesgosos por mes, 2019 a julio de 2026 (la tabla publicada).
+import pandas as pd
+tabla = pd.read_parquet(RAIZ / "cuadernos/datos/juan-rodriguez-20261595004-kernel-commits-2019-2026.parquet",
+                        columns=["fecha", "riesgoso", "censurado"])
+tabla = tabla[~tabla["censurado"] & (tabla["fecha"] < pd.Timestamp("2026-08-01", tz="UTC"))]
+mensual = tabla.groupby(tabla["fecha"].dt.strftime("%Y-%m"))["riesgoso"].agg(["size", "sum"])
+datos["fondo_mensual"] = [[m, int(n), int(k)] for m, (n, k) in mensual.iterrows()]
+
 destino.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
 print(destino, destino.stat().st_size, "bytes")

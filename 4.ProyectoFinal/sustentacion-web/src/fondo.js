@@ -1,63 +1,32 @@
-// Fondo del lienzo: el árbol genealógico de las distribuciones Linux, de 1991 a 2026, muy tenue.
-// El kernel es el tronco (rojo); cada familia (Debian, Red Hat, Slackware/SUSE, Arch, Gentoo, independientes) sale de
-// él y se ramifica por año. Por las ramas viajan puntos despacio, como versiones. Interfaz que usa main.js:
+// Fondo del lienzo: los commits reales del proyecto, mes a mes de 2019 a julio de 2026, muy tenues.
+// Una columna por mes; cada punto son 100 commits observados de ese mes y los rojos son los riesgosos
+// (datos.fondo_mensual, generado por exportar_datos.py desde la tabla publicada). Los puntos caen despacio,
+// como el paso del tiempo. Interfaz que usa main.js:
 //   const fondo = iniciarFondo(canvas, caja); fondo.camara({ x, y, z, r }); fondo.tema(oscuro);
 // Se detiene con la pestaña oculta y queda quieto con prefers-reduced-motion.
+import datos from "./datos.json";
 
-// [nombre, año de inicio, padre, año de fin (opcional)]. Fechas aproximadas del primer lanzamiento público.
-const DISTROS = [
-  ["Linux kernel", 1991, null],
-  ["Slackware", 1993, "Linux kernel"],
-  ["SUSE", 1994, "Slackware"],
-  ["openSUSE", 2005, "SUSE"],
-  ["Debian", 1993, "Linux kernel"],
-  ["Knoppix", 2000, "Debian"],
-  ["Ubuntu", 2004, "Debian"],
-  ["Linux Mint", 2006, "Ubuntu"],
-  ["elementary OS", 2011, "Ubuntu"],
-  ["Pop!_OS", 2017, "Ubuntu"],
-  ["Tails", 2009, "Debian"],
-  ["Raspberry Pi OS", 2012, "Debian"],
-  ["Kali Linux", 2013, "Debian"],
-  ["MX Linux", 2014, "Debian"],
-  ["Devuan", 2016, "Debian"],
-  ["Red Hat Linux", 1994, "Linux kernel", 2004],
-  ["Mandrake", 1998, "Red Hat Linux", 2011],
-  ["Mageia", 2011, "Mandrake"],
-  ["RHEL", 2002, "Red Hat Linux"],
-  ["Fedora", 2003, "Red Hat Linux"],
-  ["CentOS", 2004, "RHEL", 2021],
-  ["Rocky Linux", 2021, "RHEL"],
-  ["AlmaLinux", 2021, "RHEL"],
-  ["Gentoo", 2002, "Linux kernel"],
-  ["ChromeOS", 2011, "Gentoo"],
-  ["Arch Linux", 2002, "Linux kernel"],
-  ["Manjaro", 2011, "Arch Linux"],
-  ["EndeavourOS", 2019, "Arch Linux"],
-  ["SteamOS 3", 2022, "Arch Linux"],
-  ["NixOS", 2003, "Linux kernel"],
-  ["Alpine", 2005, "Linux kernel"],
-  ["Android", 2008, "Linux kernel"],
-  ["Void", 2008, "Linux kernel"],
-];
-const A0 = 1990, A1 = 2027;
-const VELOCIDAD = 0.35; // años por segundo de los puntos que viajan
+const POR_PUNTO = 100;     // commits por punto
+const CAIDA = 60;          // unidades del mundo por segundo
 
 export function iniciarFondo(canvas, caja, { animado = true } = {}) {
   const cx = canvas.getContext("2d");
   const quieto = !animado || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const M = 1600;
   const X0 = caja.x0 - M, X1 = caja.x1 + M, Y0 = caja.y0 - M, Y1 = caja.y1 + M;
-  const xa = (a) => X0 + ((a - A0) / (A1 - A0)) * (X1 - X0);
+  const meses = datos.fondo_mensual;
+  const ancho = (X1 - X0) / meses.length, alto = Y1 - Y0;
 
-  // Un carril por distribución, en orden de recorrido del árbol (los hijos debajo de su padre).
-  const hijos = new Map();
-  for (const d of DISTROS) if (d[2]) (hijos.get(d[2]) || hijos.set(d[2], []).get(d[2])).push(d);
-  const orden = [];
-  (function visitar(n) { orden.push(n); for (const h of hijos.get(n[0]) || []) visitar(h); })(DISTROS[0]);
-  const carril = (Y1 - Y0) / (orden.length + 1);
-  const nodos = new Map(orden.map((d, i) => [d[0], { nombre: d[0], ini: d[1], fin: d[3] || 2026.9, padre: d[2], y: Y0 + (i + 1) * carril, kernel: !d[2] }]));
-  const nombres = [...nodos.values()];
+  // Puntos fijos por columna (generador determinista: el fondo es el mismo en cada carga).
+  let semilla = 7;
+  const az = () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647);
+  const columnas = meses.map(([mes, n, riesgosos], i) => {
+    const total = Math.round(n / POR_PUNTO), rojos = Math.round(riesgosos / POR_PUNTO);
+    const puntos = Array.from({ length: total }, (_, k) => ({
+      dx: (0.15 + 0.7 * az()) * ancho, y: az() * alto, rojo: k < rojos, v: 0.6 + 0.8 * az(),
+    }));
+    return { mes, x: X0 + i * ancho, puntos, enero: mes.endsWith("-01") };
+  });
 
   let cam = { x: (X0 + X1) / 2, y: (Y0 + Y1) / 2, z: 0.1, r: 0 }, oscuro = false, dpr = 1, t = 0;
 
@@ -78,59 +47,41 @@ export function iniciarFondo(canvas, caja, { animado = true } = {}) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.clearRect(0, 0, canvas.width, canvas.height);
     cx.setTransform(...matriz());
-    const px = 1 / (cam.z * dpr);
+    const px = 1 / (cam.z * dpr);                        // un píxel de pantalla en unidades del mundo
     const tinta = oscuro ? "rgba(236,234,229," : "rgba(30,28,29,";
+    // Solo lo que se ve (la cámara no rota en esta presentación; margen por si acaso).
+    const mx = (innerWidth / 2) / cam.z + 200, my = (innerHeight / 2) / cam.z + 200;
+    const vx0 = cam.x - mx, vx1 = cam.x + mx, vy0 = cam.y - my, vy1 = cam.y + my;
 
-    // Años: líneas verticales muy tenues cada 5 años.
-    cx.lineWidth = Math.max(2, px);
-    cx.strokeStyle = tinta + "0.05)";
-    cx.fillStyle = tinta + "0.22)";
-    cx.font = `500 ${Math.max(90, 14 * px)}px "IBM Plex Mono", monospace`;
-    for (let a = 1995; a <= 2025; a += 5) {
-      const x = xa(a);
-      cx.beginPath(); cx.moveTo(x, Y0); cx.lineTo(x, Y1); cx.stroke();
-      cx.fillText(String(a), x + 30, Y0 + 220);
-    }
+    const lado = Math.max(3 * px, 6), ladoRojo = lado * 1.6;
+    const gris = tinta + (oscuro ? "0.13)" : "0.11)");
+    const rojo = oscuro ? "rgba(255,110,114,0.42)" : "rgba(237,50,55,0.38)";
+    const caida = quieto ? 0 : t * CAIDA;
 
-    // Ramas: del padre baja una curva hasta el carril del hijo y sigue hasta su fin.
-    for (const n of nombres) {
-      const x0 = xa(n.ini), x1 = xa(n.fin);
-      cx.lineWidth = n.kernel ? Math.max(10, 3 * px) : Math.max(5, 1.6 * px);
-      cx.strokeStyle = n.kernel ? (oscuro ? "rgba(237,50,55,0.55)" : "rgba(237,50,55,0.45)") : tinta + (oscuro ? "0.16)" : "0.14)");
-      cx.beginPath();
-      if (n.padre) {
-        const p = nodos.get(n.padre);
-        const xp = Math.max(xa(p.ini), x0 - 900);
-        cx.moveTo(xp, p.y);
-        cx.bezierCurveTo(xp + 500, p.y, x0 - 400, n.y, x0, n.y);
-      } else cx.moveTo(x0, n.y);
-      cx.lineTo(x1, n.y);
-      cx.stroke();
-      if (n.fin < 2026) { cx.beginPath(); cx.moveTo(x1, n.y - 40); cx.lineTo(x1, n.y + 40); cx.stroke(); }
-    }
-
-    // Nodo y nombre al inicio de cada rama.
-    const r = Math.max(22, 4 * px);
-    cx.font = `500 ${Math.max(110, 16 * px)}px "IBM Plex Mono", monospace`;
-    for (const n of nombres) {
-      const x0 = xa(n.ini);
-      cx.beginPath(); cx.arc(x0, n.y, n.kernel ? r * 1.6 : r, 0, Math.PI * 2);
-      cx.fillStyle = n.kernel ? "rgba(237,50,55,0.6)" : (oscuro ? "#121315" : "#EAE7E0");
-      cx.fill();
-      cx.lineWidth = Math.max(5, 1.5 * px);
-      cx.strokeStyle = n.kernel ? "rgba(237,50,55,0.6)" : tinta + "0.28)";
-      cx.stroke();
-      cx.fillStyle = n.kernel ? (oscuro ? "rgba(255,138,141,0.75)" : "rgba(180,35,42,0.6)") : tinta + (oscuro ? "0.34)" : "0.3)");
-      cx.fillText(`${n.nombre} · ${n.ini}`, x0 + r * 2, n.y - r * 1.6);
-    }
-
-    // Versiones que viajan por las ramas vivas.
-    for (const [i, n] of nombres.entries()) {
-      const largo = n.fin - n.ini;
-      const a = n.ini + ((t * VELOCIDAD + i * 1.7) % largo);
-      cx.beginPath(); cx.arc(xa(a), n.y, r * 0.7, 0, Math.PI * 2);
-      cx.fillStyle = n.kernel ? "rgba(237,50,55,0.7)" : (oscuro ? "rgba(124,200,234,0.45)" : "rgba(18,145,192,0.4)");
-      cx.fill();
+    cx.lineWidth = Math.max(1.5, px);
+    cx.font = `500 ${12 * px}px "IBM Plex Mono", monospace`;
+    for (const col of columnas) {
+      if (col.x + ancho < vx0 || col.x > vx1) continue;
+      if (col.enero) {   // cada año: una línea muy tenue y el año pequeño
+        cx.strokeStyle = tinta + "0.05)";
+        cx.beginPath(); cx.moveTo(col.x, Y0); cx.lineTo(col.x, Y1); cx.stroke();
+        cx.fillStyle = tinta + "0.25)";
+        for (let y = Y0 + 400; y < Y1; y += 2000) if (y > vy0 && y < vy1) cx.fillText(col.mes.slice(0, 4), col.x + 8 * px, y);
+      }
+      cx.fillStyle = gris;
+      for (const p of col.puntos) {
+        if (p.rojo) continue;
+        const y = Y0 + ((p.y + caida * p.v) % alto);
+        if (y < vy0 || y > vy1) continue;
+        cx.fillRect(col.x + p.dx, y, lado, lado);
+      }
+      cx.fillStyle = rojo;
+      for (const p of col.puntos) {
+        if (!p.rojo) continue;
+        const y = Y0 + ((p.y + caida * p.v) % alto);
+        if (y < vy0 || y > vy1) continue;
+        cx.fillRect(col.x + p.dx, y, ladoRojo, ladoRojo);
+      }
     }
   }
 

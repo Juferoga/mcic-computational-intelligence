@@ -525,6 +525,7 @@ const AG = {
     this.ind[0].reglas = [true, true, true, true, true]; // la solución voraz sembrada
     nodo("text", { x: 0, y: 18, "font-size": 14, class: "t-titulo" }, svg, "modelos");
     nodo("text", { x: 250, y: 18, "font-size": 14, class: "t-titulo" }, svg, "puntaje");
+    this.aviso = nodo("text", { x: 0, y: y0 + N * alto + 14, "font-size": 12.5, style: "fill:var(--muted);font-style:italic" }, svg, "ejemplo ilustrativo; la curva de la derecha es real");
     const filas = nodo("g", {}, svg);
     this.filas = this.ind.map((d, i) => {
       const g = nodo("g", { class: "individuo", transform: `translate(0 ${y0 + i * alto})` }, filas);
@@ -550,6 +551,8 @@ const AG = {
     this.p1 = hijo(70, "padre 1");
     this.p2 = hijo(140, "padre 2");
     this.h = hijo(250, "hijo");
+    // en el cruce los límites del hijo salen mezclados de los dos padres: mitad dorada sobre el recuadro azul
+    this.hMezcla = nodo("rect", { x: 36, y: 0, width: 36, height: 28, rx: 5, style: "fill:#B49739", opacity: 0 }, this.h);
     this.flecha = nodo("path", { d: "M120 190 V228", stroke: "var(--ud-rojo)", "stroke-width": 3, fill: "none", opacity: 0, "marker-end": "" }, ops);
     this.nota = nodo("text", { x: 0, y: 320, "font-size": 14, opacity: 0 }, ops, "");
     // Curva real de convergencia (ventana 2025, semilla 11) para el último paso.
@@ -600,7 +603,9 @@ const AG = {
       });
       gsap.to(this.h.querySelector(".v"), { fill: n >= 4 ? "#0B5C7A" : "#1291C0", duration: t });
     }
-    this.nota.textContent = n === 3 ? "azul: del padre 1, dorado: del padre 2" : n === 4 ? "la regla 4 cambió y los límites se movieron" : "";
+    this.nota.textContent = n === 3 ? "azul: padre 1, dorado: padre 2; límites mezclados" : n === 4 ? "la regla 4 cambió y los límites se movieron" : "";
+    gsap.to(this.hMezcla, { opacity: n >= 3 ? 1 : 0, fill: n >= 4 ? "#7A6420" : "#B49739", duration: t });
+    gsap.to(this.aviso, { opacity: n >= 5 ? 0 : 1, duration: t });
     mostrar(this.nota, n === 3 || n === 4);
     mostrar(this.curva, n >= 5);
     if (n >= 5) { const p = this.curva.querySelector(".serie-ag"); const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur(1.6) }); }
