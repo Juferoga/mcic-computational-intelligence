@@ -6,7 +6,7 @@ las mismas.
 
 Partición temporal (nunca aleatoria):
   - Inicio del entrenamiento: 2019-01-01 (antes la prevalencia sube por la
-    adopción del trailer Fixes:, no por riesgo; ver factibilidad/README.md).
+    adopción del trailer Fixes:, no por riesgo).
   - Validación con ventana creciente: para cada año V en 2023, 2024 y 2025 se
     entrena con [2019-01-01, inicio(V) - 90 d) y se valida con el año V. El
     hueco de 90 días evita usar etiquetas que aún no existirían al momento

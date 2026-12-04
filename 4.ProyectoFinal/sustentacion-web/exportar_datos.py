@@ -140,7 +140,7 @@ datos["modelo"] = {
 }
 
 # Linaje de los datos: del repositorio a la tabla final.
-fact = json.loads((RAIZ / "factibilidad/resultados.json").read_text())
+fact = leer("linaje.json")
 por_anio = fact["por_anio"]
 obs_2019 = sum(v["n"] for a, v in por_anio.items() if a >= "2019")
 lin = {

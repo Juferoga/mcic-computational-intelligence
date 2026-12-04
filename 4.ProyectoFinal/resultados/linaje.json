@@ -1,0 +1,48 @@
+{
+ "_fuente": "src/minar_kernel.py sobre el clon completo de torvalds/linux; corte del repositorio y conteos por año de los commits observados 90 días",
+ "n_commits_total": 1001080,
+ "n_censurados": 26133,
+ "n_observados_90d": 974947,
+ "corte_repositorio": "2026-11-06 17:43:20+00:00",
+ "por_anio": {
+  "2014": {
+   "n": 70096
+  },
+  "2015": {
+   "n": 69760
+  },
+  "2016": {
+   "n": 70928
+  },
+  "2017": {
+   "n": 74407
+  },
+  "2018": {
+   "n": 73963
+  },
+  "2019": {
+   "n": 76493
+  },
+  "2020": {
+   "n": 83651
+  },
+  "2021": {
+   "n": 79671
+  },
+  "2022": {
+   "n": 79192
+  },
+  "2023": {
+   "n": 84780
+  },
+  "2024": {
+   "n": 76501
+  },
+  "2025": {
+   "n": 78150
+  },
+  "2026": {
+   "n": 57355
+  }
+ }
+}
