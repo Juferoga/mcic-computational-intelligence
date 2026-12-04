@@ -147,7 +147,6 @@ kbd { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); 
         <details><summary>¿Por qué AUC-PR?</summary><p>Con 3,46 % de positivos la exactitud da 96,5 % diciendo siempre «no». El AUC-PR mide la lista de marcados y su azar es la prevalencia.</p></details>
         <details><summary>¿No ajustaste con la prueba?</summary><p>Huella SHA-256 y configuración congelada el 7 nov; la prueba no cambió ningún hiperparámetro. La iteración 2 se decidió solo en validación.</p></details>
         <details><summary>¿Por qué McNemar sale en contra?</summary><p>Usa un umbral fijo; el difuso marca el doble de commits y con tanto desbalance marcar más es fallar más. Por eso se complementa con AUC-PR e intervalos.</p></details>
-        <details><summary>¿Por qué 0,90 y no 0,95?</summary><p>El artículo usa 0,90, el de E1–E3. Hay archivos de trabajo que dicen 95 %: responde con la historia real (ver la guía de estudio).</p></details>
         <details><summary>¿Por qué 10 variables en el difuso?</summary><p>Fijadas antes de ver resultados: tamaño, difusión, revisión, propósito y experiencia. Probé 19 en la iteración 2 y no mejoró.</p></details>
         <details><summary>¿Pittsburgh o Michigan?</summary><p>Pittsburgh: cada individuo es toda la base de reglas, que es lo que evalúa el AUC-PR.</p></details>
       </div>
