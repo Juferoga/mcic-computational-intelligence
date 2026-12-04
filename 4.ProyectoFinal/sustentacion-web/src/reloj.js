@@ -1,5 +1,5 @@
-// Reloj de la charla: una píldora en la barra superior con el tiempo que queda. Se muestra u oculta con R
-// (o el botón), sigue contando aunque esté oculto, y arranca solo al salir de la portada.
+// Reloj de la charla: una píldora en la barra superior con el tiempo que queda. Se muestra u oculta con B, punto
+// o clic en el escudo; R lo reinicia, sigue contando aunque esté oculto, y arranca solo al salir de la portada.
 // P o clic en el punto de la píldora: iniciar o pausar. Clic en el resto de la píldora: panel con los minutos (se recuerdan), pausar y reiniciar.
 // Cada segundo avisa al fondo con avisar({ progreso, restante, pasado }) para que lo note solo el presentador.
 
@@ -15,7 +15,7 @@ export function iniciarReloj({ avisar }) {
   const caja = document.createElement("div");
   caja.className = "reloj-hud";
   caja.innerHTML = `
-    <button type="button" class="reloj-pildora" title="Reloj (R). Clic para configurar"><span class="reloj-punto"></span><b>--:--</b></button>
+    <button type="button" class="reloj-pildora" title="Reloj: B o punto lo muestran, P inicia o pausa, R reinicia. Clic para configurar"><span class="reloj-punto"></span><b>--:--</b></button>
     <div class="reloj-panel" hidden>
       <label>Minutos de la charla <input type="number" min="1" max="120" step="1"></label>
       <div class="reloj-botones"><button type="button" data-r="pausa">Iniciar</button><button type="button" data-r="cero">Reiniciar</button></div>
@@ -54,6 +54,7 @@ export function iniciarReloj({ avisar }) {
 
   return {
     alternar() { visible = !visible; guardar("reloj-visible", visible ? "1" : "0"); if (!visible) panel.hidden = true; pintar(); },
+    reiniciar: cero,
     playPausa() { desde ? pausar() : correr(); },
     marco(i) { if (i > 0 && !arrancado) correr(); },    // arranca solo al salir de la portada
   };
