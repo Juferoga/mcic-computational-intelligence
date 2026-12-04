@@ -8,6 +8,7 @@ import "./style.css";
 import "./proyecto.css";
 import gsap from "gsap";
 import { iniciarFondo } from "./fondo.js";
+import { iniciarReloj } from "./reloj.js";
 import { modulos } from "./modulos.js";
 import datos from "./datos.json";
 
@@ -63,6 +64,7 @@ function cajaMarcos() {
 // ---------- cámara ----------
 const cam = { x: 0, y: 0, z: 1, r: 0 };
 const fondo = iniciarFondo(document.getElementById("fondo"), cajaMarcos());
+const reloj = iniciarReloj({ avisar: (r) => fondo.tiempo(r) });
 
 function vista() {
   return { w: innerWidth, h: innerHeight - 120 }; // espacio para las barras del HUD
@@ -226,6 +228,7 @@ const nombreCap = (c) => (c > 0 && c < ULTIMO ? `Capítulo ${c}: ${CAPITULOS[c]}
 
 function actualizarHud() {
   avisar();
+  reloj.marco(actual);
   const f = frames[actual];
   document.body.style.setProperty("--linea-actual", COLOR_CAP[f.cap]);
   document.querySelector("[data-hud-cap]").textContent = general ? "Vista general" : nombreCap(f.cap);
@@ -349,6 +352,7 @@ document.addEventListener("keydown", (e) => {
   else if (k === "f" || k === "F") pantallaCompleta();
   else if (k === "t" || k === "T") alternarTema();
   else if (k === "?") alternar("ayuda");
+  else if (k === "r" || k === "R") reloj.alternar();
   else if (k === "Home") ir(0);
   else if (k === "End") ir(frames.length - 1);
   else if (/^[1-9]$/.test(k) && +k < ULTIMO) ir(frames.findIndex((f) => f.cap === +k));

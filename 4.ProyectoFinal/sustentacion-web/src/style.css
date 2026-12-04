@@ -288,3 +288,19 @@ svg .rejilla { stroke: #EEEAE2; stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) {
   #hud-top > *, #hud-bottom, .pista .relleno, .frame, .barra rect, .barra text { transition: none !important; }
 }
+
+/* Reloj de la charla (reloj.js) */
+.reloj-hud { position: relative; display: inline-flex; }
+.reloj-hud.oculto { display: none; }
+#hud-top .reloj-pildora { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.reloj-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--hud-borde); }
+.reloj-hud.corriendo .reloj-punto { background: #00A651; }
+.reloj-hud.ultimos .reloj-pildora b { color: #B49739; }
+.reloj-hud.pasado .reloj-pildora b, .reloj-hud.pasado .reloj-punto { color: var(--ud-rojo); background-color: transparent; }
+.reloj-hud.pasado .reloj-punto { background: var(--ud-rojo); }
+.reloj-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 280px; padding: 14px; border-radius: 14px; background: var(--hud-bg); border: 1px solid var(--hud-borde); color: var(--hud-texto); font-family: var(--ui); font-size: 14px; display: grid; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.12); backdrop-filter: blur(8px); }
+.reloj-panel[hidden] { display: none; }
+.reloj-panel label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.reloj-panel input { width: 70px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--hud-borde); font: inherit; font-family: var(--mono); background: transparent; color: inherit; }
+.reloj-botones { display: flex; gap: 8px; }
+.reloj-panel p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
