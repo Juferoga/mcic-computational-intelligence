@@ -1,6 +1,6 @@
 """Genera src/datos.json con las cifras reales del proyecto para la presentación web.
 
-Uso (desde 4.ProyectoFinal/): .venv/bin/python explicacion-web/exportar_datos.py
+Uso (desde 4.ProyectoFinal/): .venv/bin/python sustentacion-web/exportar_datos.py
 """
 import json
 import sys

@@ -3,7 +3,7 @@
 Presentación de la sustentación presencial (unos 12 minutos): 11 diapositivas con escenas animadas que muestran lo
 que se hizo (la etiqueta Fixes:, la minería, el modelo difuso con el simulador de la semilla 11, el algoritmo
 genético en acción, la partición temporal, la escalera de cambios y los resultados), y después del cierre los marcos
-de respaldo para las preguntas. La explicación completa, más larga, está en `../explicacion-web/`.
+de respaldo para las preguntas.
 
 ```bash
 npm install && npm run dev      # http://localhost:5173

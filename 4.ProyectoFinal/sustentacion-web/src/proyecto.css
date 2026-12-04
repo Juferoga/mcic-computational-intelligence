@@ -133,6 +133,10 @@ svg .caja-texto { font-size: 15px; }
 .carril .res { background: var(--superficie); }
 .carril .res b { font-family: var(--titulo); font-weight: 400; font-size: 34px; color: var(--texto); display: block; line-height: 1; }
 .carril code { font-size: 15px; }
+.carriles.cortos .carril { grid-template-columns: 300px minmax(0, 1fr) 300px; }
+.carriles.cortos .carril > div { font-size: 20px; display: flex; align-items: center; }
+.carriles.cortos .carril .res { display: block; }
+.carriles.cortos .carril > .nom { font-size: 30px; }
 .carril.cabecera { background: none; border: 0; border-left: 5px solid transparent; }
 .carril.cabecera > div { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-block: 0; }
 .carril.cabecera > div::after { display: none; }
