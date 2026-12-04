@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-CYLKYM-C.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-CJag9iPY.css">
+  <script type="module" crossorigin src="./assets/main-FUp0EK4E.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BhBPSsaU.css">
 </head>
 <body>
   <canvas id="fondo" aria-hidden="true"></canvas>
@@ -60,7 +60,7 @@
 
       <section class="frame" id="problema" data-x="0" data-y="2000" data-cap="1" data-titulo="El problema" data-modulo="trazos">
         <div class="frame-in">
-          <header class="titulo-marco"><h2>¿Qué commits van a necesitar una corrección?</h2><p class="kicker">El problema · predecir el riesgo justo a tiempo</p></header>
+          <header class="titulo-marco"><h2>¿Qué commits van a necesitar una corrección?</h2></header>
           <figure class="grafico" style="margin:0" aria-label="Un commit posterior cita al culpable con Fixes:">
             <svg viewBox="0 0 1240 330" role="img">
               <line x1="20" x2="1220" y1="200" y2="200" stroke="#CFC9BD" stroke-width="4" />
@@ -83,44 +83,43 @@
               </g>
             </svg>
           </figure>
-          <div class="franja grande" data-paso="3"><span class="chip rojo">81 % de los Fixes: es la causa real</span><span class="chip">objetivo: revisar primero lo riesgoso</span><span class="chip">2026: llega Assisted-by (IA)</span></div>
+          <div class="franja grande" data-paso="3"><span class="chip rojo">Fixes: acierta en el 81 %</span><span class="chip">revisar primero lo riesgoso</span><span class="chip">2026: llega Assisted-by</span></div>
         </div>
         <aside class="nota">≈ 1 min. Contar la escena: cada punto es un commit. Paso 1: meses después llega una corrección que en su mensaje dice Fixes: y el hash del culpable. Paso 2: si eso pasa en 90 días o menos, el culpable es «riesgoso». Paso 3: por qué este proyecto y por qué ahora. La era IA se define por fecha, no por la etiqueta, porque solo ~10 % la declaraba.</aside>
       </section>
 
       <section class="frame" id="pregunta" data-x="1950" data-y="2000" data-cap="1" data-titulo="Pregunta y criterio">
         <div class="frame-in">
-          <header class="titulo-marco"><h2>¿Unas pocas reglas legibles aguantan el cambio de 2026?</h2><p class="kicker">La pregunta y el criterio de éxito, fijados antes de ver los datos</p></header>
+          <header class="titulo-marco"><h2>¿Unas pocas reglas legibles aguantan el cambio de 2026?</h2></header>
           <p class="tesis" style="font-size:46px"><em>≤ 15 reglas difusas</em> evolucionadas contra la logística y el <em>gradient boosting</em>.</p>
           <div class="tres-col compacta">
             <div class="tarjeta azul" data-paso="1"><h3>C1 · Desempeño</h3><p class="grande">≥ 90 %</p><p>del mejor modelo en 2026</p></div>
             <div class="tarjeta oro" data-paso="2"><h3>C2 · Robustez</h3><p class="grande">caer menos</p><p>que ese modelo</p></div>
             <div class="tarjeta rojo" data-paso="3"><h3>C3 · Piso</h3><p class="grande">&gt; azar</p><p>con IC 95 % y McNemar</p></div>
           </div>
-          <div class="franja grande" data-paso="4"><span class="chip rojo">la brecha: 233 registros revisados, 58 incluidos; ninguno lo hizo con commits</span></div>
+          <div class="franja grande" data-paso="4"><span class="chip rojo">brecha: 58 estudios, ninguno con commits</span></div>
         </div>
-        <aside class="nota">≈ 45 s. Leer la pregunta en voz alta. Insistir en que el criterio se fijó antes: si no se cumple, se reporta así. Si preguntan por el umbral: el artículo usa 0,90, el de E1–E3. Ojo: hay archivos de trabajo que dicen 95 %; responde con la historia real (ver estudio/guia-sustentacion.md).</aside>
+        <aside class="nota">≈ 45 s. Leer la pregunta en voz alta. Insistir en que el criterio se fijó antes: si no se cumple, se reporta así. Si preguntan por el umbral: el artículo usa 0,90, el de E1–E3. Brecha: 233 registros revisados, 58 incluidos, ninguno lo hizo con commits. Ojo: hay archivos de trabajo que dicen 95 %; responde con la historia real (ver estudio/guia-sustentacion.md).</aside>
       </section>
 
       <section class="frame" id="linaje" data-x="0" data-y="4000" data-cap="2" data-titulo="De dónde salen los datos" data-modulo="linaje">
         <div class="frame-in">
-          <header class="titulo-marco"><h2>De dónde salen los datos: del repositorio a 612.811 filas</h2><p class="kicker">Los datos · linaje completo, con cada filtro</p></header>
+          <header class="titulo-marco"><h2>De dónde salen los datos: del repositorio a 612.811 filas</h2></header>
           <figure class="grafico" style="margin:0" aria-label="Embudo del linaje de los datos"></figure>
           <div class="franja" data-paso="5">
             <span class="chip">fuente: github.com/torvalds/linux (GPL-2.0)</span>
             <span class="chip">src/minar_kernel.py · una pasada, 568 s</span>
             <span class="chip rojo">release v1.0 · parquet anonimizado + SHA-256</span>
           </div>
-          <p class="lectura" data-paso="5">Cada filtro tiene un motivo: etiqueta definitiva, experiencia sin mirar al futuro y una prueba de enero a julio.</p>
         </div>
-        <aside class="nota">≈ 50 s. Paso 0: se clona el kernel completo (6,5 GB) y se lee una sola vez con git log, sin merges, desde 2014. Paso 1: de los mensajes salen 151.705 referencias Fixes:; el 90,6 % se resuelve contra el historial (el resto apunta a antes de 2014 o a otros árboles) y eso da la etiqueta. Paso 2: censura de 90 días. Paso 3: 2014–2018 no entran como filas, solo sirven para contar la experiencia del autor. Paso 4: la prueba termina en julio de 2026. Paso 5: desarrollo y prueba, y la tabla publicada con su huella.</aside>
+        <aside class="nota">≈ 50 s. Paso 0: se clona el kernel completo (6,5 GB) y se lee una sola vez con git log, sin merges, desde 2014. Paso 1: de los mensajes salen 151.705 referencias Fixes:; el 90,6 % se resuelve contra el historial (el resto apunta a antes de 2014 o a otros árboles) y eso da la etiqueta. Paso 2: censura de 90 días. Paso 3: 2014–2018 no entran como filas, solo sirven para contar la experiencia del autor. Paso 4: la prueba termina en julio de 2026. Paso 5: desarrollo y prueba, y la tabla publicada con su huella. Cada filtro tiene un motivo: etiqueta definitiva, experiencia sin mirar al futuro y una prueba de enero a julio.</aside>
       </section>
 
       
 
       <section class="frame" id="hallazgos" data-x="1950" data-y="4000" data-cap="2" data-titulo="Lo que muestran los datos" data-modulo="quintiles">
         <div class="frame-in dividido">
-          <header class="titulo-marco"><h2>Riesgo raro, ligado al tamaño y en movimiento</h2><p class="kicker">Los datos · tres hallazgos que guían el diseño</p></header>
+          <header class="titulo-marco"><h2>Riesgo raro, ligado al tamaño y en movimiento</h2></header>
           <div class="texto">
             <div class="cifras"><div><b>4 %</b><span>son riesgosos</span></div></div>
             <div class="cifras" data-paso="1"><div><b>× 12</b><span>más riesgo en los commits grandes</span></div></div>
@@ -134,7 +133,7 @@
 
       <section class="frame" id="evaluacion" data-x="0" data-y="6000" data-cap="3" data-titulo="Cómo se evaluó">
         <div class="frame-in">
-          <header class="titulo-marco"><h2>Medir sin hacer trampa: el tiempo manda</h2><p class="kicker">La evaluación · ventana creciente, hueco de 90 días y una prueba blindada</p></header>
+          <header class="titulo-marco"><h2>Medir sin hacer trampa: el tiempo manda</h2></header>
           <figure class="grafico" style="margin:0" aria-label="Partición temporal">
             <svg viewBox="0 0 1200 330" role="img">
               <g font-size="16">
@@ -152,14 +151,13 @@
             </svg>
           </figure>
           <div class="franja grande" data-paso="3"><span class="chip rojo">métrica: AUC-PR (azar = 3,46 %)</span><span class="chip">IC 95 % · 5 semillas · McNemar · Friedman</span></div>
-          <p class="lectura" data-paso="3">Nunca se mezclan años: se entrena con el pasado y se mide en el futuro.</p>
         </div>
         <aside class="nota">≈ 50 s. Paso 1: tres ventanas de validación, cada una entrena con todo lo anterior menos 90 días, porque esas etiquetas aún no existen. Paso 2: la prueba de 2026 con candado: huella SHA-256 y configuración congelada el 7 de noviembre; se evaluó con la configuración congelada y no se reajustó nada. Paso 3: por qué AUC-PR.</aside>
       </section>
 
       <section class="frame" id="fuzzificacion" data-x="1950" data-y="6000" data-cap="3" data-titulo="De número a conjunto difuso" data-modulo="fuzzificacion">
         <div class="frame-in">
-          <header class="titulo-marco"><h2>De un número a conjuntos difusos</h2><p class="kicker">El modelo · el proceso de conversión con el commit de 420 líneas</p></header>
+          <header class="titulo-marco"><h2>De un número a conjuntos difusos</h2></header>
           <figure class="grafico" style="margin:0" aria-label="Conversión de un valor a pertenencias difusas"></figure>
         </div>
         <aside class="nota">≈ 50 s. Paso 0: 420 líneas sobre la distribución de entrenamiento. Paso 1: la curva (función de distribución empírica) lo convierte en z = 0,983: es más grande que el 98 % de los commits. Paso 2: z cae en los tres conjuntos de Ruspini (bajo, medio, alto) con los vértices que ajustó el AG; aquí es alto en 0,98. Paso 3: lo mismo con archivos, subsistemas y líneas borradas. Paso 4: cada regla multiplica sus condiciones (Y = producto), se pondera por su peso y se combinan: 0,76. Los cuantiles se aprenden solo con el entrenamiento de cada ventana. Si preguntan por las otras: la logística usa log(1+x) y estandarización; el boosting, valores crudos.</aside>
@@ -167,24 +165,23 @@
 
       <section class="frame" id="entrenamiento" data-x="3900" data-y="6000" data-cap="3" data-titulo="Cómo se entrenó cada modelo">
         <div class="frame-in">
-          <header class="titulo-marco"><h2>Cómo se entrenó cada modelo</h2><p class="kicker">El modelo · el mismo protocolo para los cinco</p></header>
-          <div class="franja"><span class="chip">por ventana 2023 · 2024 · 2025</span><span>entrenar con 2019 → (año − 90 días)</span><span class="chip">medir AUC-PR en el año</span><span>elegir por la media</span><span class="chip rojo">final: hasta 3 oct 2025 → 2026, una vez</span></div>
-          <div class="carriles">
-            <div class="carril cabecera"><div>modelo</div><div>entra</div><div>aprende</div><div>se elige entre</div><div>queda (validación)</div></div>
-            <div class="carril" style="--c:var(--ud-plata)" data-paso="1"><div class="nom">Mayoritaria</div><div>nada</div><div>la proporción de riesgosos</div><div>—</div><div class="res"><b data-dato="modelos.mayoritaria.val" data-fmt="dec4">0,0410</b>1 parámetro: el azar</div></div>
-            <div class="carril" style="--c:var(--ud-azur)" data-paso="2"><div class="nom">Reg. logística</div><div>22 variables → log + estandarizar</div><div>un peso por variable</div><div><code>C</code> ∈ {0,01; 0,1; 1} → 0,01</div><div class="res"><b data-dato="modelos.logistica.val" data-fmt="dec4">0,1486</b>23 parámetros</div></div>
-            <div class="carril" style="--c:var(--ud-oro)" data-paso="3"><div class="nom">Gradient boosting</div><div>22 variables crudas</div><div>~200 árboles, cada uno corrige al anterior</div><div>tasa {0,05; 0,1} × hojas {15; 31; 63} → 0,05 y 15</div><div class="res"><b data-dato="modelos.gboosting.val" data-fmt="dec4">0,1578</b>5.645 nodos</div></div>
-            <div class="carril" style="--c:var(--ud-sable)" data-paso="4"><div class="nom">Difuso sin evolución</div><div>10 variables → cuantiles</div><div>vértices fijos 0,2/0,5/0,8; reglas voraces de 1–2 condiciones</div><div>—</div><div class="res"><b data-dato="modelos.difuso_sin_evolucion.val" data-fmt="dec4">0,1206</b>15 reglas</div></div>
-            <div class="carril" style="--c:var(--ud-rojo)" data-paso="5"><div class="nom">Difuso-evolutivo</div><div>10 variables → cuantiles</div><div>AG desde la voraz: 80 individuos × 140 generaciones</div><div>14 de 324 configuraciones; 5 semillas</div><div class="res"><b data-dato="modelos.difuso_evolutivo.val" data-fmt="dec4">0,1495</b>3–6 reglas · 27 parámetros</div></div>
+          <header class="titulo-marco"><h2>Cómo se entrenó cada modelo</h2></header>
+          <div class="franja"><span class="chip">validar en 2023 · 2024 · 2025</span><span class="chip">misma partición, misma regla</span><span class="chip rojo">2026: una sola vez</span></div>
+          <div class="carriles cortos">
+            <div class="carril cabecera"><div>modelo</div><div>cómo aprende</div><div>AUC-PR validación</div></div>
+            <div class="carril" style="--c:var(--ud-plata)" data-paso="1"><div class="nom">Mayoritaria</div><div>el azar</div><div class="res"><b data-dato="modelos.mayoritaria.val" data-fmt="dec4">0,0410</b>1 parámetro</div></div>
+            <div class="carril" style="--c:var(--ud-azur)" data-paso="2"><div class="nom">Reg. logística</div><div>22 variables · <code>C</code> = 0,01</div><div class="res"><b data-dato="modelos.logistica.val" data-fmt="dec4">0,1486</b>23 parámetros</div></div>
+            <div class="carril" style="--c:var(--ud-oro)" data-paso="3"><div class="nom">Gradient boosting</div><div>22 variables · ~200 árboles</div><div class="res"><b data-dato="modelos.gboosting.val" data-fmt="dec4">0,1578</b>5.645 nodos</div></div>
+            <div class="carril" style="--c:var(--ud-sable)" data-paso="4"><div class="nom">Difuso sin evolución</div><div>10 variables · reglas voraces</div><div class="res"><b data-dato="modelos.difuso_sin_evolucion.val" data-fmt="dec4">0,1206</b>15 reglas</div></div>
+            <div class="carril" style="--c:var(--ud-rojo)" data-paso="5"><div class="nom">Difuso-evolutivo</div><div>10 variables · AG 80 × 140</div><div class="res"><b data-dato="modelos.difuso_evolutivo.val" data-fmt="dec4">0,1495</b>3–6 reglas · 27 parámetros</div></div>
           </div>
-          <p class="lectura" data-paso="5">Misma partición y misma regla de elección para los cinco; la prueba no interviene.</p>
         </div>
-        <aside class="nota">≈ 50 s. Lo importante: los cinco modelos ven la misma partición y se eligen con la misma regla (AUC-PR medio en las tres ventanas); la prueba no interviene. Las referencias usan las 22 variables; el difuso 10, fijadas antes. Boosting: HistGradientBoosting de scikit-learn con 200 iteraciones como máximo. El AG evalúa la aptitud en una muestra de 80.000 commits para que cada entrenamiento tarde ~11 minutos.</aside>
+        <aside class="nota">≈ 50 s. Lo importante: los cinco modelos ven la misma partición y se eligen con la misma regla (AUC-PR medio en las tres ventanas); la prueba no interviene. Las referencias usan las 22 variables; el difuso 10, fijadas antes. Boosting: HistGradientBoosting de scikit-learn con 200 iteraciones como máximo. El AG evalúa la aptitud en una muestra de 80.000 commits para que cada entrenamiento tarde ~11 minutos. Detalle por si preguntan: cada ventana entrena con 2019 → (año − 90 días); el final, hasta el 3 oct 2025. Logística: log + estandarizar, C ∈ {0,01; 0,1; 1}. Boosting: tasa {0,05; 0,1} × hojas {15; 31; 63} → 0,05 y 15. Difuso sin evolución: vértices fijos 0,2/0,5/0,8 y reglas voraces de 1–2 condiciones. Difuso-evolutivo: arranca de la voraz; 14 de 324 configuraciones, 5 semillas. Los 5.645 nodos son del boosting en validación; el modelo final de la prueba tiene 5.765.</aside>
       </section>
 
       <section class="frame" id="difuso" data-x="5850" data-y="6000" data-cap="3" data-titulo="Cómo decide el modelo" data-modulo="redReglas">
         <div class="frame-in dividido" style="grid-template-columns: 0.62fr 1.38fr">
-          <header class="titulo-marco"><h2>Cinco reglas que se leen: así decide el modelo</h2><p class="kicker">El modelo · semilla 11, el modelo real congelado · muévelo</p></header>
+          <header class="titulo-marco"><h2>Cinco reglas que se leen: así decide el modelo</h2></header>
           <div class="texto">
             <div class="presets">
               <button type="button" data-preset="typo" class="activo">typo de 1 línea</button>
@@ -197,12 +194,12 @@
           </div>
           <figure class="grafico" style="margin:0" aria-label="Diagrama de las reglas del modelo"></figure>
         </div>
-        <aside class="nota">≈ 1 min 15 s. Al llegar se ve un typo (0,06: casi nada fluye). → driver nuevo de 420 líneas (0,76: R1, R2 y R3). → cambio en 3 subsistemas (0,71: R1, R2, R4 y R5; R1 y R2 aportan más). → limpieza (0,00: borrar código no activa ninguna regla). Las líneas gruesas y en movimiento son los caminos que pesan. Esto es la interpretabilidad: la explicación sale de las mismas reglas, sin LIME ni SHAP; el gradient boosting usa 5.765 nodos. Se pueden mover los controles en vivo.</aside>
+        <aside class="nota">≈ 1 min 15 s. Es el modelo real congelado de la semilla 11. Al llegar se ve un typo (0,06: casi nada fluye). → driver nuevo de 420 líneas (0,76: R1, R2 y R3). → cambio en 3 subsistemas (0,71: R1, R2, R4 y R5; R1 y R2 aportan más). → limpieza (0,00: borrar código no activa ninguna regla). Las líneas gruesas y en movimiento son los caminos que pesan. Esto es la interpretabilidad: la explicación sale de las mismas reglas, sin LIME ni SHAP; el gradient boosting usa 5.765 nodos. Se pueden mover los controles en vivo.</aside>
       </section>
 
       <section class="frame" id="ag" data-x="7800" data-y="6000" data-cap="3" data-titulo="El algoritmo genético" data-modulo="AG">
         <div class="frame-in dividido">
-          <header class="titulo-marco"><h2>Un algoritmo genético ajusta las reglas</h2><p class="kicker">El modelo · enfoque Pittsburgh: cada individuo es un modelo completo</p></header>
+          <header class="titulo-marco"><h2>Un algoritmo genético ajusta las reglas</h2></header>
           <div class="texto">
             <p><b style="color:var(--ud-azur)">azul</b>: vértices · <b style="color:var(--ud-rojo)">rojo</b>: reglas encendidas</p>
             <ul class="mini-conceptos">
@@ -221,7 +218,7 @@
 
       <section class="frame" id="escalera" data-x="9750" data-y="6000" data-cap="3" data-titulo="Hacia la mejor configuración" data-modulo="escalera" data-resaltar="acumulado">
         <div class="frame-in dividido">
-          <header class="titulo-marco"><h2>Qué cambios llevaron a la mejor configuración</h2><p class="kicker">Experimentación · 14 de 324 configuraciones y 24 corridas de sensibilidad</p></header>
+          <header class="titulo-marco"><h2>Qué cambios llevaron a la mejor configuración</h2></header>
           <div class="texto">
             <ul class="mini-conceptos">
               <li data-paso="1"><b>Evolucionar</b></li>
@@ -233,12 +230,12 @@
           </div>
           <figure class="grafico" style="margin:0" aria-label="Escalera de cambios"></figure>
         </div>
-        <aside class="nota">≈ 50 s. Esta es la respuesta a «qué cambios hiciste»: evolucionar, bajar la mutación y dar más población y generaciones. La comparación del paso 4 es justa: mismo máximo de reglas (5), misma mutación, cruce y λ; solo cambian población y generaciones. Todo en validación, la prueba no intervino.</aside>
+        <aside class="nota">≈ 50 s. 14 de 324 configuraciones y 24 corridas de sensibilidad. Esta es la respuesta a «qué cambios hiciste»: evolucionar, bajar la mutación y dar más población y generaciones. La comparación del paso 4 es justa: mismo máximo de reglas (5), misma mutación, cruce y λ; solo cambian población y generaciones. Todo en validación, la prueba no intervino.</aside>
       </section>
 
       <section class="frame" id="resultados" data-x="0" data-y="8000" data-cap="4" data-titulo="Resultados 2026" data-modulo="comparacion" data-resaltar="1">
         <div class="frame-in dividido">
-          <header class="titulo-marco"><h2>En 2026 todos caen; el difuso, un poco más</h2><p class="kicker">Resultados · la prueba, con la configuración congelada</p></header>
+          <header class="titulo-marco"><h2>En 2026 todos caen; el difuso, un poco más</h2></header>
           <div class="texto">
             <div class="cifras" data-paso="3"><div><b>−16,3 %</b><span>gradient boosting</span></div></div>
             <div class="cifras" data-paso="4"><div><b>+33 %</b><span>aporte de la evolución</span></div></div>
@@ -246,39 +243,39 @@
             <div class="selector" data-paso="6" style="gap:10px">
               <span class="veredicto si">C1 sí · 91,1 %</span><span class="veredicto no">C2 no · 19,5 &gt; 16,3</span><span class="veredicto medio">C3 a medias</span>
             </div>
-            <p class="lectura" data-paso="6">IC 95 % [0,108; 0,128]: 3,5 veces el azar. McNemar favorece a las referencias porque usa un umbral fijo. Friedman: empate en rango con la logística.</p>
+            <p class="lectura" data-paso="6">IC 95 % [0,108; 0,128]: 3,5 veces el azar.</p>
           </div>
           <figure class="grafico" style="margin:0" aria-label="Validación contra prueba"></figure>
         </div>
-        <aside class="nota">≈ 1 min 15 s. C1: 0,1202 / 0,1320 = 91,1 % ≥ 90 %. C2: cae 19,5 % frente a 16,3 %. C3: el IC [0,108; 0,128] excluye la prevalencia (3,5 veces el azar), pero McNemar sale a favor de las referencias porque usa un umbral fijo. Decirlo así: competitivo para ordenar commits, pero la interpretabilidad no compró robustez.</aside>
+        <aside class="nota">≈ 1 min 15 s. C1: 0,1202 / 0,1320 = 91,1 % ≥ 90 %. C2: cae 19,5 % frente a 16,3 %. C3: el IC [0,108; 0,128] excluye la prevalencia (3,5 veces el azar), pero McNemar sale a favor de las referencias porque usa un umbral fijo. Friedman: empate en rango con la logística. Decirlo así: competitivo para ordenar commits, pero la interpretabilidad no compró robustez.</aside>
       </section>
 
       <section class="frame" id="porque" data-x="1950" data-y="8000" data-cap="4" data-titulo="Por qué cayó" data-modulo="errores">
         <div class="frame-in dividido">
-          <header class="titulo-marco"><h2>Las reglas son claras, y también su punto ciego</h2><p class="kicker">Resultados · análisis de errores</p></header>
+          <header class="titulo-marco"><h2>Las reglas son claras, y también su punto ciego</h2></header>
           <div class="texto">
             <div class="cifras"><div><b>0 %</b><span>detectados en commits pequeños</span></div><div><b>87 %</b><span>en los grandes</span></div></div>
             <div class="franja grande" data-paso="1"><span class="chip rojo">2026 trae más correcciones pequeñas</span></div>
-            <div class="franja grande" data-paso="2"><span class="chip">el umbral de 2025 no sirve en 2026: recalibrar</span><span class="chip">commits con Assisted-by: 0,055 frente a 0,120</span></div>
-            <p class="lectura" data-paso="2">Las reglas solo miran tamaño y difusión; la revisión y la experiencia no sobrevivieron.</p>
+            <div class="franja grande" data-paso="2"><span class="chip">umbral de 2025: recalibrar</span><span class="chip">Assisted-by: 0,055 frente a 0,120</span></div>
+            <p class="lectura" data-paso="2">Las reglas solo miran tamaño y difusión.</p>
           </div>
           <figure class="grafico" style="margin:0" aria-label="Errores por quintil de tamaño"></figure>
         </div>
-        <aside class="nota">≈ 45 s. La interpretabilidad deja ver el límite: ninguna regla marca commits pequeños, y Reviewed-by y la experiencia no sobrevivieron a la evolución. En los commits con Assisted-by (2.031) todos los modelos rinden peor: es descriptivo, la etiqueta es una cota inferior.</aside>
+        <aside class="nota">≈ 45 s. El umbral de 2025 no sirve en 2026: hay que recalibrarlo. La interpretabilidad deja ver el límite: ninguna regla marca commits pequeños, y Reviewed-by y la experiencia no sobrevivieron a la evolución. En los commits con Assisted-by (2.031) todos los modelos rinden peor: es descriptivo, la etiqueta es una cota inferior.</aside>
       </section>
 
       <section class="frame" id="conclusiones" data-x="3900" data-y="8000" data-cap="4" data-titulo="Conclusiones">
         <div class="frame-in">
-          <header class="titulo-marco"><h2>Lo que queda</h2><p class="kicker">Conclusiones y siguiente paso</p></header>
+          <header class="titulo-marco"><h2>Lo que queda</h2></header>
           <div class="cifras grandes">
-            <div data-paso="1"><b>91 %</b><span>del boosting con 5 reglas (27 parámetros frente a 5.765)</span></div>
+            <div data-paso="1"><b>91 %</b><span>del boosting con 5 reglas</span></div>
             <div data-paso="2"><b>+33 %</b><span>gracias a la evolución</span></div>
             <div data-paso="3"><b style="color:var(--ud-rojo)">no</b><span>más robusto: cae más en 2026</span></div>
           </div>
-          <div class="franja grande" data-paso="4"><span class="chip">iteración 2: ventana deslizante y 19 variables no mejoraron; no se adoptó</span><span class="chip">siguiente: recalibrar el umbral y premiar la estabilidad</span><span class="chip">límites: etiqueta al 81 %, un solo proyecto</span></div>
+          <div class="franja grande" data-paso="4"><span class="chip">iteración 2: no mejoró</span><span class="chip">siguiente: recalibrar y premiar la estabilidad</span><span class="chip">límites: etiqueta al 81 %, un proyecto</span></div>
           <p class="lectura" data-paso="4">Competitivo para ordenar la revisión, frágil para decidir con un corte fijo.</p>
         </div>
-        <aside class="nota">≈ 45 s. Cerrar con la frase: competitivo para ordenar, frágil para decidir con un corte fijo, y no más robusto que una caja negra. Luego → para Gracias.</aside>
+        <aside class="nota">≈ 45 s. 27 parámetros frente a 5.765 nodos del boosting. Iteración 2: la ventana deslizante y las 19 variables no mejoraron, no se adoptó. Cerrar con la frase: competitivo para ordenar, frágil para decidir con un corte fijo, y no más robusto que una caja negra. Luego → para Gracias.</aside>
       </section>
 
       <section class="frame cierre" id="cierre" data-x="5850" data-y="8000" data-cap="5" data-titulo="Gracias">
