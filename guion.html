@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guion · Sustentación riesgo de commits</title>
+<title>Guion: sustentación riesgo de commits</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,7 +109,7 @@ kbd { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); 
   <aside class="rail">
     <div>
       <h1>Guion</h1>
-      <p class="sub">Sustentación · Riesgo de commits del kernel</p>
+      <p class="sub">Sustentación: riesgo de commits del kernel</p>
     </div>
     <div class="reloj">
       <div class="t" id="tiempo">0:00</div>
@@ -167,7 +167,7 @@ const GUION = [
   { id: "portada", cap: "Inicio", quien: A, marco: "Portada", pantalla: "título", meta: 15, bloques: [
     { t: ["Buenos días. Soy <b>Juan Felipe Rodríguez</b> y les voy a contar si un modelo de <b>reglas difusas evolucionadas</b> aguanta el cambio de 2026 en el kernel de Linux."], haz: "Iniciar el reloj.", pulsa: "va a «El problema»" },
   ]},
-  { id: "problema", cap: "Capítulo 1 · El problema", quien: A, marco: "El problema", pantalla: "rama de commits", meta: 60, bloques: [
+  { id: "problema", cap: "Capítulo 1: El problema", quien: A, marco: "El problema", pantalla: "rama de commits", meta: 60, bloques: [
     { t: ["Cada punto es un commit en la rama principal del kernel.", "La pregunta es: ¿cuáles de estos van a necesitar una corrección?"], pulsa: "llega la corrección y su arco Fixes:" },
     { t: ["Meses después llega una corrección que en su mensaje dice <b>Fixes:</b> y el hash del culpable. El kernel deja la etiqueta escrita."], pulsa: "el culpable se pone rojo" },
     { t: ["Si eso pasa en <b>90 días o menos</b>, el culpable es <b>riesgoso</b>. Eso es lo que quiero predecir al momento de integrar el commit."], pulsa: "aparecen las tres etiquetas" },
@@ -180,7 +180,7 @@ const GUION = [
     { t: ["<b>C3:</b> superar al azar con intervalo de confianza y McNemar."], pulsa: "la brecha" },
     { t: ["Revisé 233 registros con PRISMA, incluí 58 y ninguno lo había hecho con commits ni medido esta deriva con AUC-PR."], pulsa: "va a «De dónde salen los datos»" },
   ]},
-  { id: "linaje", cap: "Capítulo 2 · Los datos", quien: A, marco: "De dónde salen los datos", pantalla: "embudo", meta: 50, bloques: [
+  { id: "linaje", cap: "Capítulo 2: Los datos", quien: A, marco: "De dónde salen los datos", pantalla: "embudo", meta: 50, bloques: [
     { t: ["Cloné el kernel completo y lo leí una vez con git log, sin merges, desde 2014: <b>un millón mil ochenta commits</b>."], pulsa: "etiqueta" },
     { t: ["De los mensajes salen 151.705 referencias Fixes:; el <b>90,6 %</b> se resuelve contra el historial y eso da la etiqueta."], pulsa: "censura" },
     { t: ["Quito 26.133 commits con menos de 90 días de observación: su «no riesgoso» todavía no es seguro."], pulsa: "desde 2019" },
@@ -188,12 +188,12 @@ const GUION = [
     { t: ["La prueba termina en julio de 2026."], pulsa: "partición" },
     { t: ["Quedan <b>612.811 commits</b>: 558 mil de desarrollo y 54 mil de prueba, anonimizados y publicados con su huella SHA-256."], pulsa: "va a «Lo que muestran los datos»" },
   ]},
-  { id: "hallazgos", quien: A, marco: "Lo que muestran los datos", pantalla: "barras por quintil", meta: 40, bloques: [
+  { id: "hallazgos", quien: A, marco: "Lo que muestran los datos", pantalla: "barras por tamaño", meta: 40, bloques: [
     { t: ["Solo el <b>4 %</b> es riesgoso: la exactitud no sirve, por eso uso AUC-PR."], pulsa: "× 12" },
-    { t: ["Los commits grandes son <b>doce veces</b> más riesgosos que los chicos, y crece por escalones."], haz: "Señalar la barra roja de Q5.", pulsa: "deriva" },
+    { t: ["Los commits grandes son <b>doce veces</b> más riesgosos que los chicos, y crece por escalones."], haz: "Señalar la barra roja de los muy grandes.", pulsa: "deriva" },
     { t: ["Y el kernel ya cambiaba: más revisión y más correcciones con los años. Por eso medir en el tiempo y usar umbrales por cuantiles."], pulsa: "va a «Cómo se evaluó»" },
   ]},
-  { id: "evaluacion", cap: "Capítulo 3 · El modelo", quien: A, marco: "Cómo se evaluó", pantalla: "ventanas de tiempo", meta: 50, bloques: [
+  { id: "evaluacion", cap: "Capítulo 3: El modelo", quien: A, marco: "Cómo se evaluó", pantalla: "ventanas de tiempo", meta: 50, bloques: [
     { t: ["Nunca mezclo años al azar."], pulsa: "tres ventanas" },
     { t: ["Valido en 2023, 2024 y 2025; cada vez entreno con todo lo anterior menos <b>90 días</b>, porque esas etiquetas todavía no existirían."], pulsa: "la prueba con candado" },
     { t: ["La prueba de 2026 quedó con <b>candado</b>: huella SHA-256 y configuración congelada el 7 de noviembre. Se evaluó con esa configuración, <b>sin reajustar nada</b>."], pulsa: "métricas" },
@@ -215,7 +215,7 @@ const GUION = [
     { t: ["Y el <b>difuso-evolutivo</b>: 0,150 con solo 3 a 6 reglas."], pulsa: "va a «Cómo decide el modelo»" },
   ]},
   { id: "difuso", quien: A, marco: "Cómo decide el modelo", pantalla: "red de reglas", meta: 70, bloques: [
-    { t: ["Así decide el modelo. Un typo de una línea: casi nada fluye, riesgo <b>0,06</b>."], pulsa: "driver nuevo" },
+    { t: ["Así decide el modelo. Un arreglo de una línea: casi nada fluye, riesgo <b>0,06</b>."], pulsa: "driver nuevo" },
     { t: ["Un driver nuevo de 420 líneas: se encienden R1, R2 y R3, riesgo <b>0,76</b>."], pulsa: "tres subsistemas" },
     { t: ["Un cambio que toca tres subsistemas: se suman R4 y R5 a R1 y R2, <b>0,71</b>."], pulsa: "limpieza" },
     { t: ["Y una limpieza que solo borra código: ninguna regla, <b>0</b>.", "Eso es la interpretabilidad: la explicación son las reglas encendidas, sin LIME ni SHAP."], haz: "Si preguntan, mover los controles en vivo.", pulsa: "va a «El algoritmo genético»" },
@@ -236,7 +236,7 @@ const GUION = [
     { t: ["La elegida: 0,1485."], pulsa: "cinco semillas" },
     { t: ["Con cinco semillas, 0,1495: el 94,8 % del boosting en validación.", "Más reglas, 19 variables o una ventana deslizante no ayudaron."], pulsa: "va a «Resultados 2026»" },
   ]},
-  { id: "resultados", cap: "Capítulo 4 · Resultados", quien: A, marco: "Resultados 2026", pantalla: "barras validación y prueba", meta: 70, bloques: [
+  { id: "resultados", cap: "Capítulo 4: Resultados", quien: A, marco: "Resultados 2026", pantalla: "barras validación y prueba", meta: 70, bloques: [
     { t: ["Ahora la prueba de 2026. Gris es validación, color es 2026."], pulsa: "mayoritaria" },
     { t: ["La mayoritaria queda en el azar, 0,035."], pulsa: "logística" },
     { t: ["La logística baja a 0,127."], pulsa: "boosting" },
@@ -245,7 +245,7 @@ const GUION = [
     { t: ["Y el difuso-evolutivo queda en 0,120: <b>cae 19,5 %</b>."], pulsa: "veredicto" },
     { t: ["Veredicto: <b>C1 sí</b>, 91 % del boosting. <b>C2 no</b>, cae más. <b>C3 a medias</b>: es 3,5 veces el azar, pero McNemar favorece a las referencias porque usa un umbral fijo."], pulsa: "va a «Por qué cayó»" },
   ]},
-  { id: "porque", quien: A, marco: "Por qué cayó", pantalla: "barras por quintil", meta: 45, bloques: [
+  { id: "porque", quien: A, marco: "Por qué cayó", pantalla: "barras por tamaño", meta: 45, bloques: [
     { t: ["Las reglas son claras, y también su punto ciego: en los commits pequeños detecta el <b>0 %</b>; en los grandes, el 87 %."], pulsa: "2026" },
     { t: ["Y 2026 trae más correcciones pequeñas, justo donde no ve."], pulsa: "umbral" },
     { t: ["Además, con pocas reglas el puntaje va por escalones y el umbral de 2025 no sirve en 2026: hay que recalibrarlo."], pulsa: "va a «Conclusiones»" },
@@ -266,7 +266,7 @@ const plano = [];
 GUION.forEach((m, mi) => m.bloques.forEach((b, bi) => plano.push({ ...b, mi, bi })));
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const metaTotal = GUION.reduce((a, m) => a + m.meta, 0);
-$("#meta").innerHTML = `Meta total: <b>${fmt(metaTotal)}</b> · este marco: <b>—</b>`;
+$("#meta").innerHTML = `Meta total: <b>${fmt(metaTotal)}</b>, este marco: <b>—</b>`;
 
 // Pintar el guion y la lista de marcos
 let html = "", i = -1;
@@ -278,7 +278,7 @@ GUION.forEach((m, mi) => {
   });
 });
 $("#guion-in").innerHTML = html;
-$("#marcos").innerHTML = GUION.map((m, mi) => `${m.cap ? `<li class="cap">${m.cap} · ${m.quien}</li>` : ""}<li><button type="button" data-m="${mi}"><span class="n">${String(mi + 1).padStart(2, "0")}</span><span>${m.marco}</span><span class="d">${fmt(m.meta)}</span></button></li>`).join("");
+$("#marcos").innerHTML = GUION.map((m, mi) => `${m.cap ? `<li class="cap">${m.cap}, ${m.quien}</li>` : ""}<li><button type="button" data-m="${mi}"><span class="n">${String(mi + 1).padStart(2, "0")}</span><span>${m.marco}</span><span class="d">${fmt(m.meta)}</span></button></li>`).join("");
 
 const bloques = [...document.querySelectorAll(".bloque")];
 const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -321,7 +321,7 @@ function pintarMeta() {
   const hasta = GUION.slice(0, mi + 1).reduce((a, m) => a + m.meta, 0);
   const meta = $("#meta");
   meta.classList.toggle("tarde", corriendo && t > hasta + 10);
-  meta.innerHTML = `Meta total: <b>${fmt(metaTotal)}</b> · terminar este marco hacia <b>${fmt(hasta)}</b>`;
+  meta.innerHTML = `Meta total: <b>${fmt(metaTotal)}</b>, terminar este marco hacia <b>${fmt(hasta)}</b>`;
 }
 setInterval(() => { if (corriendo) pintarMeta(); }, 500);
 $("#btn-reloj").addEventListener("click", async () => {
@@ -342,7 +342,7 @@ canal?.addEventListener("message", (e) => {
   const sync = $("#sync");
   sync.classList.add("ok");
   const i = plano.findIndex((p) => GUION[p.mi].id === id && p.bi === paso);
-  sync.textContent = i < 0 ? "● Sincronizado · este marco no está en el guion" : `● Sincronizado · habla ${GUION[plano[i].mi].quien}`;
+  sync.textContent = i < 0 ? "● Sincronizado: este marco no está en el guion" : `● Sincronizado: habla ${GUION[plano[i].mi].quien}`;
   if (i >= 0 && i !== actual) ir(i);
 });
 canal?.postMessage({ pedir: true });
