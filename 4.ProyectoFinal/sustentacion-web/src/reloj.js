@@ -1,6 +1,6 @@
 // Reloj de la charla: una píldora en la barra superior con el tiempo que queda. Se muestra u oculta con R
 // (o el botón), sigue contando aunque esté oculto, y arranca solo al salir de la portada.
-// Clic en la píldora: panel con los minutos (se recuerdan), pausar y reiniciar.
+// P o clic en el punto de la píldora: iniciar o pausar. Clic en el resto de la píldora: panel con los minutos (se recuerdan), pausar y reiniciar.
 // Cada segundo avisa al fondo con avisar({ progreso, restante, pasado }) para que lo note solo el presentador.
 
 const leer = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
@@ -42,6 +42,7 @@ export function iniciarReloj({ avisar }) {
   function pausar() { if (desde) { acumulado = corrido(); desde = null; } pintar(); }
   function cero() { acumulado = 0; desde = null; arrancado = false; pintar(); }
 
+  pildora.querySelector(".reloj-punto").addEventListener("click", (e) => { e.stopPropagation(); desde ? pausar() : correr(); });   // el punto: play o pausa
   pildora.addEventListener("click", () => { panel.hidden = !panel.hidden; if (!panel.hidden) entrada.focus(); });
   entrada.addEventListener("change", () => { minutos = Math.max(1, Math.min(120, +entrada.value || 12)); entrada.value = minutos; guardar("reloj-minutos", minutos); pintar(); });
   entrada.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === "Escape") { entrada.blur(); panel.hidden = true; } });
@@ -53,6 +54,7 @@ export function iniciarReloj({ avisar }) {
 
   return {
     alternar() { visible = !visible; guardar("reloj-visible", visible ? "1" : "0"); if (!visible) panel.hidden = true; pintar(); },
+    playPausa() { desde ? pausar() : correr(); },
     marco(i) { if (i > 0 && !arrancado) correr(); },    // arranca solo al salir de la portada
   };
 }

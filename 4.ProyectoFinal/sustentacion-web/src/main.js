@@ -353,7 +353,8 @@ document.addEventListener("keydown", (e) => {
   else if (k === "f" || k === "F") pantallaCompleta();
   else if (k === "t" || k === "T") alternarTema();
   else if (k === "?") alternar("ayuda");
-  else if (["r", "R", "b", "B", "."].includes(k)) reloj.alternar();   // B y punto: el botón de pantalla negra de los punteros
+  else if (["r", "R", "b", "B", "."].includes(k)) reloj.alternar();
+  else if (k === "p" || k === "P") reloj.playPausa();   // B y punto: el botón de pantalla negra de los punteros
   else if (k === "Home") ir(0);
   else if (k === "End") ir(frames.length - 1);
   else if (/^[1-9]$/.test(k) && +k < ULTIMO) ir(frames.findIndex((f) => f.cap === +k));

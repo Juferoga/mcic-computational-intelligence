@@ -305,3 +305,5 @@ svg .rejilla { stroke: #EEEAE2; stroke-width: 1; }
 .reloj-botones { display: flex; gap: 8px; }
 .reloj-panel p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 #hud-top .marca { cursor: pointer; }
+.reloj-punto { cursor: pointer; padding: 0; box-sizing: content-box; outline: 6px solid transparent; }
+.reloj-hud:not(.corriendo) .reloj-punto { background: transparent; border: 2px solid var(--muted); width: 6px; height: 6px; }
